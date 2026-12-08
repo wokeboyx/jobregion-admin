@@ -90,6 +90,18 @@ export const AUDIENCE_HINT: Partial<Record<AudienceKind, string>> = {
 
 const handWrittenAnnouncements: Announcement[] = [
   {
+    // Live now on the website homepage (apps/website/src/content/announcements.ts mirrors this one).
+    id: "AN-08",
+    title: "December hiring week",
+    message: "Post a job for free and get matched with verified people near you within the hour.",
+    link: "/post-job",
+    audience: { kind: "everyone" },
+    channels: ["homeBanner", "inApp"],
+    bannerDays: 7,
+    status: "Sent",
+    date: "2026-12-07 08:00",
+  },
+  {
     id: "AN-07",
     title: "Hire your first helper this week",
     message: "Your job is live, but you haven't hired yet. Reply to people who applied, or boost your job so more people see it.",
