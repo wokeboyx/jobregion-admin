@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useSearchParams } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { ConfirmationDialog } from "@/components/confirmation-dialog"
@@ -11,7 +11,8 @@ import {
   clearDraft,
   isValid,
   loadDraft,
-  posterOf,
+  getEmployer,
+  posterName,
   publishJob,
   stepsFor,
   whenLabel,
@@ -40,7 +41,19 @@ import {
  */
 function PostJobPage() {
   const navigate = useNavigate()
-  const [initial] = useState(loadDraft)
+  const [params] = useSearchParams()
+  // "Post a job for MTN Nigeria" on an employer page opens the flow with that page already chosen.
+  const [initial] = useState(() => {
+    const employer = getEmployer(params.get("employer") ?? undefined)
+    if (!employer || employer.management !== "managed") return loadDraft()
+    const d: Draft = {
+      ...EMPTY,
+      postAs: "employer",
+      employerId: employer.id,
+      ...(employer.careersUrl ? { applyUrl: employer.careersUrl, contact: { ...EMPTY.contact, apply: true } } : {}),
+    }
+    return { d, step: "postAs" as Step }
+  })
   const [d, setD] = useState<Draft>(initial.d)
   const [step, setStep] = useState<Step>(initial.step)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
@@ -58,6 +71,7 @@ function PostJobPage() {
   const i = Math.max(0, steps.indexOf(step))
   const valid = isValid(step, d)
   const dirty = d.postAs !== undefined || d.kind !== undefined || !!d.title
+  const exitTo = d.postAs === "employer" && d.employerId ? `/employers/${d.employerId}` : "/jobs"
 
   const go = (s: Step) => {
     setStep(s)
@@ -75,14 +89,13 @@ function PostJobPage() {
     setStep("postAs")
   }
 
-  const poster = posterOf(d)
   const summary =
     step === "budget" && valid
       ? budgetLabel(d)
       : step === "time" && valid
         ? whenLabel(d)
         : step === "postAs" && valid
-          ? `Posting as ${poster ? poster.name : "Jobs Region"}`
+          ? `Posting as ${posterName(d)}`
           : ""
   const nextLabel =
     step === "review" ? (d.publish === "open" ? "Publish job" : "Send to review") : step === "photos" && d.photos.length === 0 ? "Skip for now" : "Next"
@@ -103,7 +116,7 @@ function PostJobPage() {
           )}
           <button
             type="button"
-            onClick={() => navigate("/jobs")}
+            onClick={() => navigate(exitTo)}
             className="flex h-9 items-center rounded-full border border-input px-4 text-body2 font-semibold text-foreground hover:border-foreground"
           >
             {dirty ? "Save and exit" : "Exit"}

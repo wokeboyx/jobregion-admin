@@ -14,6 +14,8 @@ import { useTable } from "@/lib/use-table"
 import { ANCHOR_DATE, type EmployerProfile, type JobListing, type SeekerProfile, type UserAccount } from "@/lib/mock-data"
 import { Empty, Fact, InfoRow, Pills, Section, StatusDot, SubSection } from "./detail-parts"
 import { responsesFor, workPhotosFor } from "./profiles"
+import { getEmployers } from "@/screens/employers/store"
+import { EmployerLogo, ManagementBadge } from "@/screens/employers/parts"
 
 /* ---------- Job seeker ---------- */
 
@@ -112,6 +114,34 @@ export function SeekerOverview({ user, seeker }: { user: UserAccount; seeker: Se
 
 /* ---------- Employer ---------- */
 
+/**
+ * A business hires through its company page (jobsregion.com/<handle>). Link to it under Employers, where you also find
+ * pages the Jobs Region team runs for companies that aren't on Jobs Region yet.
+ */
+function CompanyPageLink({ names }: { names: string[] }) {
+  const page = getEmployers().find((e) => names.includes(e.name))
+  if (!page)
+    return (
+      <p className="mt-6 text-body2 text-muted-foreground">
+        No company page linked yet. Pages Jobs Region runs for employers are in{" "}
+        <Link to="/employers" className="font-semibold text-foreground underline underline-offset-2">
+          Employers
+        </Link>
+        .
+      </p>
+    )
+  return (
+    <Link to={`/employers/${page.id}`} className="mt-6 flex items-center gap-4 rounded-xl border border-border p-4 transition-colors hover:bg-muted">
+      <EmployerLogo page={page} />
+      <span className="min-w-0 flex-1">
+        <span className="block text-body1 font-semibold text-foreground">{page.name}</span>
+        <span className="block text-body2 text-muted-foreground">Company page · jobsregion.com/{page.handle}</span>
+      </span>
+      <ManagementBadge management={page.management} />
+    </Link>
+  )
+}
+
 export function EmployerOverview({ user, employer }: { user: UserAccount; employer: EmployerProfile }) {
   const c = employer.company
   return (
@@ -134,6 +164,7 @@ export function EmployerOverview({ user, employer }: { user: UserAccount; employ
           </Fact>
         )}
       </div>
+      {employer.type === "business" && <CompanyPageLink names={[user.name, ...(c ? [c.name] : [])]} />}
 
       {c && (
         <div className="mt-10">

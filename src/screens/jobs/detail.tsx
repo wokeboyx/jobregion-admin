@@ -29,6 +29,8 @@ import { users, timeAgo } from "@/lib/mock-data"
 import { allJobs, findJob } from "./generated"
 import { jobSourceByName } from "@/lib/job-sources"
 import { jobPhotos } from "./job-photos"
+import { getEmployer } from "@/screens/employers/store"
+import { EmployerLogo, EmployerName, ManagementBadge } from "@/screens/employers/parts"
 
 const REJECT_REASONS = [
   "Missing or unclear description",
@@ -121,6 +123,7 @@ function JobDetailPage() {
   const displayStatusLabel = removed ? "Removed" : flagged ? "Flagged" : statusLabel === "Pending Review" ? "Needs review" : statusLabel!
 
   const poster = users.find((u) => u.id === job.posterId)
+  const employerPage = getEmployer(job.employerId)
   const posterJobCount = allJobs().filter((j) => j.posterId === job.posterId).length
   const TypeIcon = job.type === "Skilled" ? Wrench : Sparkles
 
@@ -144,7 +147,21 @@ function JobDetailPage() {
           </div>
 
           <Section>
-            {job.official ? (
+            {employerPage ? (
+              <Link
+                to={`/employers/${employerPage.id}`}
+                className="-mx-3 flex items-center gap-4 rounded-xl px-3 py-2 transition-colors hover:bg-muted"
+              >
+                <EmployerLogo page={employerPage} className="size-14" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-body1 font-semibold text-foreground">
+                    Posted for <EmployerName page={employerPage} />
+                  </p>
+                  <ManagementBadge management={employerPage.management} className="mt-1" />
+                </div>
+                <ChevronRight className="size-5 shrink-0 text-foreground" />
+              </Link>
+            ) : job.official ? (
               <div className="flex items-center gap-4 py-2">
                 <Avatar name="Jobs Region" className="size-14 text-body1" />
                 <div className="min-w-0 flex-1">

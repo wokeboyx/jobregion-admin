@@ -2,6 +2,7 @@ import { useId, useMemo, useState, type ReactNode } from "react"
 import {
   BadgeCheck,
   Briefcase,
+  Building2,
   CalendarDays,
   Check,
   Globe,
@@ -25,6 +26,7 @@ import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"
 import { coverFor, jobCover } from "@/lib/photos"
 import { ANCHOR_DATE, jobCategories, naira, promotionPlans } from "@/lib/mock-data"
+import { EmployerLogo, EmployerName } from "@/screens/employers/parts"
 import { Area, Chip, Field, Head, MoneyField, SelectField, Switch, Tile, WideTile } from "./choices"
 import {
   ARRANGEMENTS,
@@ -39,10 +41,12 @@ import {
   budgetLabel,
   categoryLabel,
   contactList,
+  employerOf,
   employers,
   fmtDate,
   isUrl,
   locationLabel,
+  managedEmployers,
   modeLabel,
   posterOf,
   timeLabel,
@@ -72,25 +76,34 @@ export function PostAsStep({ d, set }: StepProps) {
   }, [query])
   return (
     <>
-      <Head title="Who is posting this job?">Post it as Jobs Region, or on behalf of an employer who asked for help.</Head>
+      <Head title="Who is posting this job?">Post it as Jobs Region, for a company page we manage, or on behalf of an employer who asked for help.</Head>
       <div role="radiogroup" aria-label="Post as" className="flex flex-col gap-3">
         <WideTile
           on={d.postAs === "official"}
-          onClick={() => set({ postAs: "official", userId: undefined })}
+          onClick={() => set({ postAs: "official", userId: undefined, employerId: undefined })}
           title="Jobs Region"
           icon={<ShieldCheck className="size-9" strokeWidth={1.5} />}
         >
           An official listing from the Jobs Region team, with the verified tick. Replies come to the team inbox.
         </WideTile>
         <WideTile
+          on={d.postAs === "employer"}
+          onClick={() => set({ postAs: "employer", userId: undefined })}
+          title="For a company page we manage"
+          icon={<Building2 className="size-9" strokeWidth={1.5} />}
+        >
+          For employers like MTN that aren't on Jobs Region yet. The job shows on their page, marked Managed by Jobs Region.
+        </WideTile>
+        <WideTile
           on={d.postAs === "user"}
-          onClick={() => set({ postAs: "user" })}
+          onClick={() => set({ postAs: "user", employerId: undefined })}
           title="On behalf of a user"
           icon={<Briefcase className="size-9" strokeWidth={1.5} />}
         >
           The job shows under their account and they get the messages, as if they posted it.
         </WideTile>
       </div>
+      {d.postAs === "employer" && <ManagedEmployerPicker d={d} set={set} />}
       {d.postAs === "user" && (
         <section className="flex animate-[rise_.2s_ease-out] flex-col gap-3 border-t border-border pt-6">
           <h2 className="heading-card">Choose the employer</h2>
@@ -144,6 +157,57 @@ export function PostAsStep({ d, set }: StepProps) {
         </section>
       )}
     </>
+  )
+}
+
+function ManagedEmployerPicker({ d, set }: StepProps) {
+  const list = managedEmployers()
+  return (
+    <section className="flex animate-[rise_.2s_ease-out] flex-col gap-3 border-t border-border pt-6">
+      <h2 className="heading-card">Choose the company page</h2>
+      {list.length === 0 ? (
+        <p className="py-6 text-center text-body1 text-muted-foreground">No company pages are managed by Jobs Region right now.</p>
+      ) : (
+        <ul role="radiogroup" aria-label="Company page" className="divide-y divide-border">
+          {list.map((e) => {
+            const on = d.employerId === e.id
+            return (
+              <li key={e.id}>
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  onClick={() =>
+                    set({
+                      employerId: e.id,
+                      // Applicants apply on the employer's careers page.
+                      ...(e.careersUrl ? { applyUrl: e.careersUrl, contact: { ...d.contact, apply: true } } : {}),
+                    })
+                  }
+                  className={cn("flex w-full items-center gap-4 rounded-xl px-3 py-3 text-left transition-colors", on ? "bg-muted" : "hover:bg-muted")}
+                >
+                  <EmployerLogo page={e} className="size-11" />
+                  <span className="min-w-0 flex-1">
+                    <EmployerName page={e} className="text-body1 font-semibold text-foreground" />
+                    <span className="block truncate text-body2 text-muted-foreground">
+                      jobsregion.com/{e.handle} · {e.headquarters}
+                    </span>
+                  </span>
+                  <span
+                    className={cn(
+                      "flex size-6 shrink-0 items-center justify-center rounded-full border",
+                      on ? "border-foreground bg-foreground text-white" : "border-input",
+                    )}
+                  >
+                    {on && <Check className="size-3.5" strokeWidth={3} />}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </section>
   )
 }
 
@@ -632,6 +696,7 @@ function ReviewRow({ icon, children, onEdit }: { icon: ReactNode; children: Reac
 
 export function ReviewStep({ d, set, go }: StepProps & { go: (s: Step) => void }) {
   const poster = posterOf(d)
+  const employer = employerOf(d)
   const pro = d.kind === "professional"
   const icon = "size-[18px]"
   return (
@@ -647,8 +712,19 @@ export function ReviewStep({ d, set, go }: StepProps & { go: (s: Step) => void }
         </div>
         <p className="line-clamp-4 text-body2 leading-6 text-muted-foreground">{d.description}</p>
         <ul className="divide-y divide-border border-t border-border">
-          <ReviewRow icon={poster ? <Avatar name={poster.name} className="size-5 text-caption" /> : <ShieldCheck className={icon} />} onEdit={() => go("postAs")}>
-            Posted as <b className="font-semibold">{poster ? poster.name : "Jobs Region (official)"}</b>
+          <ReviewRow
+            icon={
+              poster ? (
+                <Avatar name={poster.name} className="size-5 text-caption" />
+              ) : employer ? (
+                <EmployerLogo page={employer} className="size-5 rounded-[5px] text-[7px]" />
+              ) : (
+                <ShieldCheck className={icon} />
+              )
+            }
+            onEdit={() => go("postAs")}
+          >
+            Posted as <b className="font-semibold">{poster ? poster.name : employer ? `${employer.name} (Managed by Jobs Region)` : "Jobs Region (official)"}</b>
           </ReviewRow>
           <ReviewRow icon={<Briefcase className={icon} />} onEdit={() => go("category")}>
             {pro ? "Skilled / professional" : "Everyday task"} · {categoryLabel(d)}
@@ -748,7 +824,11 @@ export function ReviewStep({ d, set, go }: StepProps & { go: (s: Step) => void }
 
       <p className="flex items-start gap-2 text-body2 text-muted-foreground">
         <Info className="mt-0.5 size-4 shrink-0" />
-        {poster ? `${poster.name} gets an email that Jobs Region posted this job for them.` : "Replies go to the Jobs Region team inbox."}
+        {poster
+          ? `${poster.name} gets an email that Jobs Region posted this job for them.`
+          : employer
+            ? `It shows on ${employer.name}'s page and in their Jobs list. Messages go to the Jobs Region team inbox.`
+            : "Replies go to the Jobs Region team inbox."}
       </p>
     </>
   )

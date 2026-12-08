@@ -141,6 +141,8 @@ export interface JobListing {
   sourceUrl?: string
   /** Posted by the Jobs Region team itself (no user account). */
   official?: boolean
+  /** Posted by the team for a company page Jobs Region manages (see lib/employers-data). */
+  employerId?: string
   /** Photo URLs added when the job was posted; the first is the cover. */
   photos?: string[]
   /** Where the work happens: In person, Online, On-site, Remote, Hybrid. */

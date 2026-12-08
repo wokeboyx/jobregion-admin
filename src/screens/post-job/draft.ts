@@ -1,4 +1,5 @@
 import { ANCHOR_DATE, jobs, naira, users, type JobListing, type PromotionPlanId } from "@/lib/mock-data"
+import { employerActions, getEmployer, getEmployers } from "@/screens/employers/store"
 
 export type Kind = "everyday" | "professional"
 export type Step = "postAs" | "type" | "title" | "category" | "time" | "location" | "role" | "photos" | "budget" | "contact" | "review"
@@ -6,8 +7,10 @@ export type Employment = "Full time" | "Part time" | "Contract" | "Freelance"
 export type Arrangement = "on_site" | "remote" | "hybrid"
 
 export interface Draft {
-  postAs?: "official" | "user"
+  postAs?: "official" | "user" | "employer"
   userId?: string
+  /** A company page the Jobs Region team manages (see Employers). */
+  employerId?: string
   kind?: Kind
   title: string
   description: string
@@ -143,6 +146,18 @@ export function posterOf(d: Draft) {
   return d.postAs === "user" ? users.find((u) => u.id === d.userId) : undefined
 }
 
+/** Company pages Jobs Region runs; the team posts their jobs for them. */
+export const managedEmployers = () => getEmployers().filter((e) => e.management === "managed")
+
+export { getEmployer }
+
+export function employerOf(d: Draft) {
+  return d.postAs === "employer" ? getEmployer(d.employerId) : undefined
+}
+
+/** Who the job shows as: a user, a managed employer page, or Jobs Region. */
+export const posterName = (d: Draft) => posterOf(d)?.name ?? employerOf(d)?.name ?? "Jobs Region"
+
 export function budgetLabel(d: Draft) {
   const min = Number(d.min || 0)
   const max = d.fixed ? min : Number(d.max || 0)
@@ -211,7 +226,7 @@ export function budgetError(d: Draft) {
 export function isValid(step: Step, d: Draft) {
   switch (step) {
     case "postAs":
-      return d.postAs === "official" || (d.postAs === "user" && !!d.userId)
+      return d.postAs === "official" || (d.postAs === "user" && !!d.userId) || (d.postAs === "employer" && !!employerOf(d))
     case "type":
       return !!d.kind
     case "title":
@@ -241,14 +256,16 @@ function nextJobId() {
 /** Turns the answers into a JobListing and adds it to the mock jobs. Returns the new id. */
 export function publishJob(d: Draft): string {
   const poster = posterOf(d)
+  const employer = employerOf(d)
   const pro = d.kind === "professional"
   const open = d.publish === "open"
   const job: JobListing = {
     id: nextJobId(),
     title: d.title.trim(),
-    poster: poster?.name ?? "Jobs Region",
+    poster: posterName(d),
     posterId: poster?.id ?? "",
-    official: poster ? undefined : true,
+    official: poster || employer ? undefined : true,
+    employerId: employer?.id,
     category: categoryLabel(d),
     type: pro ? "Skilled" : "Everyday",
     status: open ? "success" : "warning",
@@ -270,5 +287,15 @@ export function publishJob(d: Draft): string {
     applyUrl: applyUrlOf(d),
   }
   jobs.push(job)
+  if (employer)
+    employerActions.addJob(employer.id, {
+      title: job.title,
+      location: job.location.replace(/, Nigeria$/, ""),
+      employment: pro ? (EMPLOYMENT.find((e) => e[0] === d.employment)?.[1] ?? "Full-time") : "Everyday task",
+      posted: ANCHOR_DATE,
+      applicants: 0,
+      status: "Open",
+      jobId: job.id,
+    })
   return job.id
 }

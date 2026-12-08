@@ -1,12 +1,13 @@
 import { admins, auditLog, blogPosts, jobs, promotions, subscriptionPlans, users, naira } from "@/lib/mock-data"
 import { reports } from "@/lib/trust-data"
+import { employerPages } from "@/lib/employers-data"
 
 /*
  * The audit log at scale: the hand-written entries from mock-data plus ~300 generated ones, made from templates
  * with a seeded random so they look the same on every load. Each entry knows its type, target and device.
  */
 
-export type AuditCategory = "verification" | "jobs" | "reports" | "payments" | "settings" | "team" | "content"
+export type AuditCategory = "verification" | "jobs" | "reports" | "payments" | "settings" | "team" | "content" | "employers"
 
 export const AUDIT_CATEGORY_LABEL: Record<AuditCategory, string> = {
   verification: "Verification",
@@ -16,6 +17,7 @@ export const AUDIT_CATEGORY_LABEL: Record<AuditCategory, string> = {
   settings: "Settings",
   team: "Team",
   content: "Content",
+  employers: "Employer pages",
 }
 
 export interface AuditRow {
@@ -75,6 +77,7 @@ const ACTORS: Record<AuditCategory, string[]> = {
   settings: ["A-01"],
   team: ["A-01"],
   content: ["A-03", "A-03", "A-05", "A-01"],
+  employers: ["A-01", "A-02"],
 }
 
 const CATEGORY_WEIGHTS: AuditCategory[] = [
@@ -135,6 +138,10 @@ function makeAction(category: AuditCategory): Pick<AuditRow, "action" | "target"
     case "team": {
       const a = pick(admins.filter((x) => x.id !== "A-01"))
       return { action: pick(["Invited admin", "Changed admin role", "Reset admin password", "Suspended admin"]), target: { label: a.name, to: "/admins" } }
+    }
+    case "employers": {
+      const e = pick(employerPages)
+      return { action: "Edited employer page", target: { label: e.name, to: `/employers/${e.id}` } }
     }
     case "content": {
       const b = pick(blogPosts)
@@ -204,4 +211,24 @@ const generated: AuditRow[] = Array.from({ length: 300 }, (_, i) => {
   return { id: `LOG-${1000 + i}`, adminId, category, ...makeAction(category), ...deviceFor(adminId), timestamp: makeTimestamp() }
 })
 
-export const auditRows: AuditRow[] = [...handWritten, ...generated].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
+/** Seeded employer-page actions, on each admin's main device so the generated entries above stay the same. */
+const employerRows: AuditRow[] = employerPages.flatMap((e) =>
+  e.activity
+    .filter((a) => a.adminId)
+    .map((a) => ({
+      id: `LOG-${a.id}`,
+      adminId: a.adminId!,
+      action: a.text,
+      category: "employers" as const,
+      target: { label: e.name, to: `/employers/${e.id}` },
+      ...(DEVICES[a.adminId!]?.[0] ?? { device: "Chrome on Windows", ip: "102.89.0.1" }),
+      timestamp: a.at,
+    })),
+)
+
+export const auditRows: AuditRow[] = [...handWritten, ...employerRows, ...generated].sort((a, b) => b.timestamp.localeCompare(a.timestamp))
+
+/** Adds an entry at the top of the log for something an admin just did in this session. */
+export function addAuditRow(row: Omit<AuditRow, "id" | "device" | "ip">) {
+  auditRows.unshift({ ...row, id: `LOG-live-${Date.now()}-${auditRows.length}`, ...(DEVICES[row.adminId]?.[0] ?? { device: "Chrome on Windows", ip: "102.89.0.1" }) })
+}

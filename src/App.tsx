@@ -27,6 +27,9 @@ import PaymentsPage from "@/screens/payments"
 import SettingsPage from "@/screens/settings"
 import AnnouncementsPage from "@/screens/announcements"
 import InboxPage from "@/screens/inbox"
+import EmployersPage from "@/screens/employers"
+import NewEmployerPage from "@/screens/employers/new"
+import EmployerDetailPage from "@/screens/employers/detail"
 
 function App() {
   return (
@@ -49,6 +52,9 @@ function App() {
         <Route path="reviews" element={<ReviewsPage />} />
         <Route path="users" element={<UsersPage />} />
         <Route path="users/:id" element={<UserDetailPage />} />
+        <Route path="employers" element={<EmployersPage />} />
+        <Route path="employers/new" element={<NewEmployerPage />} />
+        <Route path="employers/:id" element={<EmployerDetailPage />} />
         <Route path="promotions" element={<PromotionsPage />} />
         <Route path="promotions/:id" element={<PromotionDetailPage />} />
         <Route path="subscriptions" element={<SubscriptionsPage />} />
