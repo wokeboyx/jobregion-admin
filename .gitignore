@@ -28,3 +28,4 @@ dist-ssr
 
 # Unused local reference material (Tailwind UI component library — commercial, not for redistribution)
 application-ui-v4/
+.wrangler
