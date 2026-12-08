@@ -1,4 +1,4 @@
-import { Bell, Mail, Newspaper, Smartphone } from "lucide-react"
+import { Bell, Mail, Newspaper, PanelTop, Smartphone } from "lucide-react"
 
 import { jobCategories, users } from "@/lib/mock-data"
 import {
@@ -14,7 +14,7 @@ import {
 /** Mock users stand in for the real base: each one counts for this many people on Jobs Region. */
 const SCALE = 640
 /** Rough share of people who can be reached on each channel. */
-const CHANNEL_REACH: Record<AnnouncementChannel, number> = { push: 0.62, inApp: 1, email: 0.88, newsletter: 1 }
+const CHANNEL_REACH: Record<AnnouncementChannel, number> = { push: 0.62, inApp: 1, email: 0.88, newsletter: 1, homeBanner: 0.41 }
 
 const CITY_STATE: Record<string, string> = {
   Lagos: "Lagos",
@@ -29,6 +29,8 @@ const CITY_STATE: Record<string, string> = {
 }
 
 const active = users.filter((u) => !u.removed)
+const employers = active.filter((u) => u.roles.includes("Employer"))
+const seekers = active.filter((u) => u.roles.includes("Worker"))
 const subscribedCount = newsletterSubscribers.filter((s) => s.status === "Subscribed").length
 
 function stateOf(location: string) {
@@ -42,11 +44,18 @@ export function audienceSize(a: Audience) {
     case "everyone":
       return n(active.length)
     case "seekers":
-      return n(active.filter((u) => u.roles.includes("Worker")).length)
+      return n(seekers.length)
     case "hiring":
-      return n(active.filter((u) => u.roles.includes("Employer")).length)
+      return n(employers.length)
+    case "neverHired":
+      // Posted before, but no job ever marked filled (a confirmed hire).
+      return n(employers.filter((u) => !(u.jobsPosted ?? []).some((j) => j.status === "Filled")).length * 0.9)
+    case "noOpenJobs":
+      return n(employers.filter((u) => !(u.jobsPosted ?? []).some((j) => j.status === "Open")).length * 0.85)
+    case "neverApplied":
+      return n(seekers.filter((u) => u.activity.startsWith("0 ")).length * 0.7)
     case "pro":
-      return n(active.filter((u) => u.roles.includes("Worker")).length * 0.08)
+      return n(seekers.length * 0.08)
     case "unverified":
       return n(active.filter((u) => u.verification !== "success").length + active.length * 0.18)
     case "state": {
@@ -116,6 +125,7 @@ export const CHANNEL_ICON: Record<AnnouncementChannel, typeof Bell> = {
   inApp: Bell,
   email: Mail,
   newsletter: Newspaper,
+  homeBanner: PanelTop,
 }
 
-export const CHANNEL_ORDER: AnnouncementChannel[] = ["push", "inApp", "email", "newsletter"]
+export const CHANNEL_ORDER: AnnouncementChannel[] = ["push", "inApp", "email", "newsletter", "homeBanner"]

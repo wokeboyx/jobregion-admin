@@ -98,6 +98,12 @@ function AnnouncementDetail({
                 {a.link ?? "None"}
               </dd>
             </div>
+            {a.channels.includes("homeBanner") && (
+              <div>
+                <dt className="text-caption text-muted-foreground">Homepage banner</dt>
+                <dd className="text-foreground">{a.bannerDays ? `Up for ${a.bannerDays} days` : "Until taken down"}</dd>
+              </div>
+            )}
           </dl>
         </section>
 

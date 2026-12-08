@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   History,
   Inbox,
+  Mail,
   Plug,
   Wallet,
   Send,
@@ -66,6 +67,7 @@ const GROUPS: { title?: string; items: Item[] }[] = [
       { to: "/blog", label: "Blog", icon: Newspaper },
       { to: "/support", label: "Help Center", icon: LifeBuoy },
       { to: "/announcements", label: "Announcements", icon: Send },
+      { to: "/email-templates", label: "Email templates", icon: Mail },
     ],
   },
   {

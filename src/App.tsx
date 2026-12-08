@@ -30,6 +30,8 @@ import InboxPage from "@/screens/inbox"
 import EmployersPage from "@/screens/employers"
 import NewEmployerPage from "@/screens/employers/new"
 import EmployerDetailPage from "@/screens/employers/detail"
+import EmailTemplatesPage from "@/screens/email-templates"
+import EmailTemplatePage from "@/screens/email-templates/detail"
 
 function App() {
   return (
@@ -44,6 +46,8 @@ function App() {
         <Route path="payments" element={<PaymentsPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="announcements" element={<AnnouncementsPage />} />
+        <Route path="email-templates" element={<EmailTemplatesPage />} />
+        <Route path="email-templates/:id" element={<EmailTemplatePage />} />
         <Route path="inbox/*" element={<InboxPage />} />
         <Route path="categories" element={<CategoriesPage />} />
         <Route path="categories/:id" element={<CategoryDetailPage />} />

@@ -1,15 +1,18 @@
 /**
  * Announcements sent from the admin to people on Jobs Region (mock): push notifications, in-app notifications
- * (the bell in the web app), emails, and the website newsletter.
+ * (the bell in the web app), emails, the website newsletter, and a banner across the top of the website homepage.
  */
 
-export type AnnouncementChannel = "push" | "inApp" | "email" | "newsletter"
+export type AnnouncementChannel = "push" | "inApp" | "email" | "newsletter" | "homeBanner"
 export type AnnouncementStatus = "Sent" | "Scheduled" | "Draft"
 
 export type AudienceKind =
   | "everyone"
   | "seekers"
   | "hiring"
+  | "neverHired"
+  | "noOpenJobs"
+  | "neverApplied"
   | "pro"
   | "unverified"
   | "state"
@@ -32,6 +35,8 @@ export interface Announcement {
   audience: Audience
   channels: AnnouncementChannel[]
   status: AnnouncementStatus
+  /** How long the homepage banner stays up, in days (0 = until an admin takes it down). Only with "homeBanner". */
+  bannerDays?: number
   /** Sent or scheduled for, "2026-10-20 10:00". Drafts keep the last edit time. */
   date: string
   delivered?: number
@@ -50,12 +55,16 @@ export const CHANNEL_LABEL: Record<AnnouncementChannel, string> = {
   inApp: "In-app",
   email: "Email",
   newsletter: "Newsletter",
+  homeBanner: "Homepage banner",
 }
 
 export const AUDIENCE_LABEL: Record<AudienceKind, string> = {
   everyone: "Everyone",
   seekers: "Job seekers",
   hiring: "People hiring",
+  neverHired: "Employers who have never hired",
+  noOpenJobs: "Employers with no open jobs",
+  neverApplied: "Job seekers who never applied",
   pro: "Pro members",
   unverified: "Not verified yet",
   state: "By state",
@@ -70,7 +79,27 @@ export const NIGERIAN_STATES = [
   "Taraba", "Yobe", "Zamfara",
 ]
 
+/** One line on who each audience is, shown in the composer when it's picked. */
+export const AUDIENCE_HINT: Partial<Record<AudienceKind, string>> = {
+  neverHired: "Posted at least one job but never confirmed a hire on Jobs Region. Good for a nudge to promote a job or reply to applicants.",
+  noOpenJobs: "Have hired or posted before, but have nothing open right now.",
+  neverApplied: "Set up a profile but never applied or messaged about a job.",
+  pro: "Paying ₦2,500 a month for instant job alerts, the Pro badge and no ads.",
+  unverified: "Haven't finished phone, ID and selfie checks.",
+}
+
 const handWrittenAnnouncements: Announcement[] = [
+  {
+    id: "AN-07",
+    title: "Hire your first helper this week",
+    message: "Your job is live, but you haven't hired yet. Reply to people who applied, or boost your job so more people see it.",
+    link: "/promote",
+    audience: { kind: "neverHired" },
+    channels: ["inApp", "email", "homeBanner"],
+    bannerDays: 7,
+    status: "Scheduled",
+    date: "2026-10-23 09:00",
+  },
   {
     id: "AN-06",
     title: "New: Spotlight promotions now shared to Telegram",
@@ -175,8 +204,9 @@ const TEMPLATES: Omit<Announcement, "id" | "status" | "date">[] = [
 ]
 
 const MONTHS = ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"]
-const OPEN_RATE: Record<AnnouncementChannel, number> = { push: 0.34, inApp: 0.46, email: 0.27, newsletter: 0.38 }
-const CHANNEL_SHARE: Record<AnnouncementChannel, number> = { push: 0.62, inApp: 1, email: 0.88, newsletter: 1 }
+// For the homepage banner, "delivered" is people who saw it and "opened" is people who tapped it.
+const OPEN_RATE: Record<AnnouncementChannel, number> = { push: 0.34, inApp: 0.46, email: 0.27, newsletter: 0.38, homeBanner: 0.06 }
+const CHANNEL_SHARE: Record<AnnouncementChannel, number> = { push: 0.62, inApp: 1, email: 0.88, newsletter: 1, homeBanner: 0.41 }
 
 function generateAnnouncements(count: number): Announcement[] {
   const rand = seeded(424242)

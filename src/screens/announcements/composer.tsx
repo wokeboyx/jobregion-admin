@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { Bell, BriefcaseBusiness, ChevronLeft, Mail, Newspaper, Smartphone } from "lucide-react"
+import { Bell, BriefcaseBusiness, ChevronLeft, Mail, Newspaper, PanelTop, Search, Smartphone, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { DialogTextButton } from "@/components/ui/dialog"
@@ -10,6 +10,7 @@ import { SelectMenu } from "@/components/ui/select-menu"
 import { cn } from "@/lib/utils"
 import { jobCategories, jobs } from "@/lib/mock-data"
 import {
+  AUDIENCE_HINT,
   AUDIENCE_LABEL,
   CHANNEL_LABEL,
   NIGERIAN_STATES,
@@ -28,6 +29,25 @@ const CHANNELS: { key: AnnouncementChannel; icon: typeof Bell; text: string }[] 
   { key: "inApp", icon: Bell, text: "In the bell in the app, under Notifications." },
   { key: "email", icon: Mail, text: "To the email on their account, if they allow emails." },
   { key: "newsletter", icon: Newspaper, text: "To people who signed up on the website or blog." },
+  {
+    key: "homeBanner",
+    icon: PanelTop,
+    text: "A strip across the top of the jobsregion.com homepage. Signed-in people in this audience see it; pick Everyone to show it to every visitor.",
+  },
+]
+
+const BANNER_DAYS = [
+  { days: 3, label: "3 days" },
+  { days: 7, label: "1 week" },
+  { days: 14, label: "2 weeks" },
+  { days: 0, label: "Until I take it down" },
+]
+
+/** Audiences in three rows. The activity-based ones get cards with their size, "never hired" first. */
+const AUDIENCE_GROUPS: { title: string; kinds: AudienceKind[]; cards?: boolean }[] = [
+  { title: "Everyone, or one side", kinds: ["everyone", "seekers", "hiring", "newsletter"] },
+  { title: "By what they’ve done on Jobs Region", kinds: ["neverHired", "noOpenJobs", "neverApplied", "pro", "unverified"], cards: true },
+  { title: "By place or work", kinds: ["state", "category"] },
 ]
 
 const LINK_SUGGESTIONS = ["/pro", "/verify", "/promote", "/jobs"]
@@ -84,7 +104,64 @@ function clip(text: string, max: number) {
   return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text
 }
 
-type PreviewKey = "push" | "inApp" | "email"
+type PreviewKey = "push" | "inApp" | "email" | "homeBanner"
+
+const BANNER_LIMIT = 140
+
+/** The website homepage in a small browser frame, with the announcement as the strip across the very top. */
+function HomeBannerPreview({ title, message, link, everyone }: { title: string; message: string; link: string; everyone: boolean }) {
+  return (
+    <div>
+      <div className="overflow-hidden rounded-xl border border-border">
+        <div className="flex items-center gap-2 border-b border-border bg-muted px-3 py-2">
+          <span className="flex gap-1">
+            <span className="size-2 rounded-full bg-input" />
+            <span className="size-2 rounded-full bg-input" />
+            <span className="size-2 rounded-full bg-input" />
+          </span>
+          <span className="flex-1 truncate rounded-full bg-card px-3 py-0.5 text-center text-caption text-muted-foreground">jobsregion.com</span>
+        </div>
+        <div className="relative">
+          <div className="relative flex items-start gap-2.5 bg-brand px-3 py-2.5 text-white outline-2 -outline-offset-2 outline-dashed outline-white/70">
+            <PanelTop className="mt-0.5 size-3.5 shrink-0" />
+            <p className="min-w-0 flex-1 text-caption leading-4">
+              <span className="font-semibold">{title || "Your title"}</span>
+              {message && <> · {clip(message, BANNER_LIMIT)}</>}
+              {link && <span className="ml-1 font-semibold underline underline-offset-2">Learn more</span>}
+            </p>
+            <X className="mt-0.5 size-3.5 shrink-0 opacity-80" />
+          </div>
+          <div className="flex items-center justify-between px-3 py-2.5">
+            <LogoMark className="h-4" />
+            <span className="flex items-center gap-2 text-[10px] font-semibold text-foreground">
+              <span>Find work</span>
+              <span>Hire</span>
+              <span className="rounded-full border border-input px-2 py-0.5">Log in</span>
+            </span>
+          </div>
+          <div className="px-3 pb-4 pt-3">
+            <p className="text-[15px] font-bold leading-5 tracking-tight text-foreground">Find trusted people for everyday jobs</p>
+            <p className="mt-1 text-[10px] text-muted-foreground">Cleaners, makeup artists, MCs, drivers and more, near you.</p>
+            <div className="mt-3 flex items-center gap-2 rounded-full border border-input px-3 py-1.5">
+              <Search className="size-3 text-muted-foreground" />
+              <span className="flex-1 text-[10px] text-muted-foreground">What do you need done?</span>
+              <span className="rounded-full bg-brand px-2 py-0.5 text-[9px] font-semibold text-white">Search</span>
+            </div>
+            <div className="mt-3 grid grid-cols-3 gap-1.5">
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="aspect-[4/3] rounded-md bg-muted-strong" />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className="mt-3 text-caption text-muted-foreground">
+        Sits above the menu on the homepage, on phones and computers. People can close it with ×.{" "}
+        {everyone ? "Every visitor sees it, signed in or not." : "Only signed-in people in this audience see it."}
+      </p>
+    </div>
+  )
+}
 
 function PushPreview({ title, message }: { title: string; message: string }) {
   return (
@@ -195,7 +272,8 @@ function Composer({
   const [when, setWhen] = useState<"now" | "later">(initial?.status === "Scheduled" ? "later" : "now")
   const [date, setDate] = useState(initial?.status === "Scheduled" ? initial.date.split(" ")[0] : "")
   const [time, setTime] = useState(initial?.status === "Scheduled" ? initial.date.split(" ")[1] : "09:00")
-  const [preview, setPreview] = useState<PreviewKey>("push")
+  const [bannerDays, setBannerDays] = useState(initial?.bannerDays ?? 7)
+  const [preview, setPreview] = useState<PreviewKey>(initial?.channels.includes("homeBanner") ? "homeBanner" : "push")
   const [showErrors, setShowErrors] = useState(false)
 
   const audience: Audience = {
@@ -230,6 +308,7 @@ function Composer({
       link: link.trim() || undefined,
       audience,
       channels,
+      bannerDays: channels.includes("homeBanner") ? bannerDays : undefined,
       status,
       date: status === "Scheduled" ? `${date} ${time}` : stamp,
       delivered: status === "Sent" ? reach : undefined,
@@ -245,12 +324,24 @@ function Composer({
     onSave(build(when === "later" ? "Scheduled" : "Sent"))
   }
 
+  const pickAudience = (k: AudienceKind) => {
+    setAudienceKind(k)
+    if (k === "newsletter") setChannels(["newsletter"])
+  }
+
+  const toggleChannel = (c: AnnouncementChannel) => {
+    const turningOn = !channels.includes(c)
+    setChannels((xs) => toggle(xs, c))
+    if (c === "homeBanner") setPreview(turningOn ? "homeBanner" : "push")
+  }
+
   const err = (msg: string) => showErrors && msg && <p className="mt-2 text-sm text-destructive">{msg}</p>
 
   const previewOptions: { key: PreviewKey; label: string }[] = [
     { key: "push", label: "Push" },
     { key: "inApp", label: "In-app" },
     { key: "email", label: "Email" },
+    { key: "homeBanner", label: "Homepage" },
   ]
 
   return (
@@ -329,18 +420,45 @@ function Composer({
           </Section>
 
           <Section title="Who gets it" hint={`About ${formatCount(audienceSize(audience))} people.`}>
-            <div className="flex flex-wrap gap-2">
-              {(Object.keys(AUDIENCE_LABEL) as AudienceKind[]).map((k) => (
-                <Chip
-                  key={k}
-                  on={audienceKind === k}
-                  onClick={() => {
-                    setAudienceKind(k)
-                    if (k === "newsletter") setChannels(["newsletter"])
-                  }}
-                >
-                  {AUDIENCE_LABEL[k]}
-                </Chip>
+            <div className="space-y-6">
+              {AUDIENCE_GROUPS.map((g) => (
+                <div key={g.title}>
+                  <p className="mb-2.5 text-sm font-semibold text-foreground">{g.title}</p>
+                  {g.cards ? (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {g.kinds.map((k) => {
+                        const on = audienceKind === k
+                        return (
+                          <button
+                            key={k}
+                            type="button"
+                            onClick={() => pickAudience(k)}
+                            aria-pressed={on}
+                            className={cn(
+                              "rounded-xl border p-4 text-left transition-colors",
+                              on ? "border-foreground ring-1 ring-foreground" : "border-input hover:border-foreground",
+                              k === "neverHired" && "col-span-2",
+                            )}
+                          >
+                            <span className="block text-body1 font-semibold text-foreground">{AUDIENCE_LABEL[k]}</span>
+                            {AUDIENCE_HINT[k] && <span className="mt-0.5 block text-sm text-muted-foreground">{AUDIENCE_HINT[k]}</span>}
+                            <span className="mt-2 block text-sm font-semibold tabular-nums text-foreground">
+                              About {formatCount(audienceSize({ kind: k }))} people
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
+                  ) : (
+                    <div className="flex flex-wrap gap-2">
+                      {g.kinds.map((k) => (
+                        <Chip key={k} on={audienceKind === k} onClick={() => pickAudience(k)}>
+                          {AUDIENCE_LABEL[k]}
+                        </Chip>
+                      ))}
+                    </div>
+                  )}
+                </div>
               ))}
             </div>
 
@@ -386,13 +504,24 @@ function Composer({
                     <p className="text-body1 font-semibold text-foreground">{CHANNEL_LABEL[c.key]}</p>
                     <p className="text-sm text-muted-foreground">{c.text}</p>
                   </div>
-                  <Switch
-                    label={CHANNEL_LABEL[c.key]}
-                    on={channels.includes(c.key)}
-                    onChange={() => setChannels((xs) => toggle(xs, c.key))}
-                  />
+                  <Switch label={CHANNEL_LABEL[c.key]} on={channels.includes(c.key)} onChange={() => toggleChannel(c.key)} />
                 </div>
               ))}
+              {channels.includes("homeBanner") && (
+                <div className="py-4">
+                  <p className="text-sm font-semibold text-foreground">Keep the banner up for</p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {BANNER_DAYS.map((b) => (
+                      <Chip key={b.days} on={bannerDays === b.days} onClick={() => setBannerDays(b.days)}>
+                        {b.label}
+                      </Chip>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    One banner shows at a time. A newer one replaces it. The banner shows the first {BANNER_LIMIT} characters of the message.
+                  </p>
+                </div>
+              )}
             </div>
             {err(errors.channels)}
           </Section>
@@ -466,6 +595,9 @@ function Composer({
               </div>
               {preview === "push" && <PushPreview title={title} message={message} />}
               {preview === "inApp" && <InAppPreview title={title} message={message} />}
+              {preview === "homeBanner" && (
+                <HomeBannerPreview title={title} message={message} link={link} everyone={audienceKind === "everyone"} />
+              )}
               {preview === "email" && (
                 <EmailPreview
                   title={title}
