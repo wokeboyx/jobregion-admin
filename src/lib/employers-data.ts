@@ -12,7 +12,7 @@ export type PageRole = "Owner" | "Admin" | "Recruiter"
 
 export const PAGE_ROLES: { value: PageRole; label: string; hint: string }[] = [
   { value: "Owner", label: "Owner", hint: "Full control, including other admins" },
-  { value: "Admin", label: "Admin", hint: "Edits the page and posts jobs" },
+  { value: "Admin", label: "Admin", hint: "Edits the profile and posts jobs" },
   { value: "Recruiter", label: "Recruiter", hint: "Posts jobs and talks to applicants" },
 ]
 
@@ -137,7 +137,7 @@ export const employerPages: EmployerPage[] = [
     website: "https://www.mtn.ng",
     careersUrl: "https://www.mtn.ng/careers",
     about:
-      "Nigeria's largest mobile network, with voice, data, fintech and digital services for more than 80 million customers. Jobs on this page come from MTN's careers site.",
+      "Nigeria's largest mobile network, with voice, data, fintech and digital services for more than 80 million customers. Jobs on this profile come from MTN's careers site.",
     management: "managed",
     verified: true,
     followers: 4213,
@@ -167,10 +167,10 @@ export const employerPages: EmployerPage[] = [
       },
     ],
     activity: [
-      { id: "act-mtn-4", at: "2026-07-06 16:40", text: "Adaeze Okafor (adaeze.okafor@mtn.ng) asked to take over the page from the website" },
+      { id: "act-mtn-4", at: "2026-07-06 16:40", text: "Adaeze Okafor (adaeze.okafor@mtn.ng) asked to take over the profile from the website" },
       { id: "act-mtn-3", at: "2026-07-04 10:05", adminId: "A-02", text: "Posted \"Network engineer (RAN)\" from the careers page" },
       { id: "act-mtn-2", at: "2026-06-18 11:30", adminId: "A-02", text: "Posted \"Graduate trainee (2027 intake)\" from the careers page" },
-      { id: "act-mtn-1", at: "2026-05-12 09:15", adminId: "A-01", text: "Created the page as Managed by Jobs Region" },
+      { id: "act-mtn-1", at: "2026-05-12 09:15", adminId: "A-01", text: "Created the hiring profile as Managed by Jobs Region" },
     ],
   },
   {
@@ -183,7 +183,7 @@ export const employerPages: EmployerPage[] = [
     headquarters: "Falomo, Lagos",
     website: "https://www.dangotecement.com",
     careersUrl: "https://www.dangotecement.com/careers",
-    about: "Africa's largest cement producer, with plants in ten countries. Jobs on this page come from Dangote Cement's careers site.",
+    about: "Africa's largest cement producer, with plants in ten countries. Jobs on this profile come from Dangote Cement's careers site.",
     management: "managed",
     verified: true,
     followers: 1870,
@@ -213,7 +213,7 @@ export const employerPages: EmployerPage[] = [
     activity: [
       { id: "act-dc-3", at: "2026-07-03 14:20", adminId: "A-01", text: "Invited Ibrahim Musa (ibrahim.musa@dangotecement.com) as Owner" },
       { id: "act-dc-2", at: "2026-06-30 09:10", adminId: "A-01", text: "Posted \"Plant maintenance engineer\" from the careers page" },
-      { id: "act-dc-1", at: "2026-06-02 12:00", adminId: "A-01", text: "Created the page as Managed by Jobs Region" },
+      { id: "act-dc-1", at: "2026-06-02 12:00", adminId: "A-01", text: "Created the hiring profile as Managed by Jobs Region" },
     ],
   },
   {
@@ -245,7 +245,7 @@ export const employerPages: EmployerPage[] = [
     ],
     invites: [],
     claims: [],
-    activity: [{ id: "act-bp-1", at: "2025-11-03 10:00", text: "Tobi Adeyemi created the page from the app" }],
+    activity: [{ id: "act-bp-1", at: "2025-11-03 10:00", text: "Tobi Adeyemi created the hiring profile from the app" }],
   },
   {
     id: "kora-health",
@@ -272,7 +272,7 @@ export const employerPages: EmployerPage[] = [
     admins: [{ id: "pa-kh-1", name: "Dr. Fatima Sani", email: "fatima@korahealth.example.com", role: "Owner", since: "2026-01-19" }],
     invites: [],
     claims: [],
-    activity: [{ id: "act-kh-1", at: "2026-01-19 08:45", text: "Dr. Fatima Sani created the page from the app" }],
+    activity: [{ id: "act-kh-1", at: "2026-01-19 08:45", text: "Dr. Fatima Sani created the hiring profile from the app" }],
   },
   {
     id: "emv-services",
@@ -301,7 +301,7 @@ export const employerPages: EmployerPage[] = [
     admins: [{ id: "pa-emv-1", name: "Emeka Vincent", email: "emeka@emvservices.example.com", role: "Owner", since: "2025-09-08" }],
     invites: [],
     claims: [],
-    activity: [{ id: "act-emv-1", at: "2025-09-08 13:30", text: "Emeka Vincent created the page from the app" }],
+    activity: [{ id: "act-emv-1", at: "2025-09-08 13:30", text: "Emeka Vincent created the hiring profile from the app" }],
   },
   {
     id: "lagos-events",
@@ -327,7 +327,7 @@ export const employerPages: EmployerPage[] = [
     admins: [{ id: "pa-le-1", name: "Bisi Lawal", email: "bisi@lagosevents.example.com", role: "Owner", since: "2025-12-01" }],
     invites: [],
     claims: [],
-    activity: [{ id: "act-le-1", at: "2025-12-01 17:20", text: "Bisi Lawal created the page from the app" }],
+    activity: [{ id: "act-le-1", at: "2025-12-01 17:20", text: "Bisi Lawal created the hiring profile from the app" }],
   },
 ]
 

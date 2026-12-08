@@ -81,7 +81,7 @@ function NewEmployerPage() {
     <div>
       <PageHeader
         title="Create employer"
-        description="For a company that isn't on Jobs Region yet. The Jobs Region team runs the page and posts its jobs until you hand it to the employer."
+        description="For a company that isn't on Jobs Region yet. The Jobs Region team runs the hiring profile and posts its jobs until you hand it to the employer."
         back={{ to: "/employers", label: "Back to employers" }}
       />
 
@@ -110,7 +110,7 @@ function NewEmployerPage() {
               label="Handle"
               htmlFor="emp-handle"
               error={show("handle")}
-              hint="Lowercase letters and numbers. It's the page's link, so pick the name people know them by."
+              hint="Lowercase letters and numbers. It's the profile's link, so pick the name people know them by."
             >
               <HandleInput
                 id="emp-handle"
@@ -124,7 +124,7 @@ function NewEmployerPage() {
             </Labelled>
           </Group>
 
-          <Group title="About the company" description="Shown on the page's About section.">
+          <Group title="About the company" description="Shown on the profile's About section.">
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Labelled label="Industry" error={show("industry")}>
                 <SelectMenu variant="field" aria-label="Industry" value={industry} onChange={setIndustry} placeholder="Choose" options={INDUSTRIES} invalid={!!show("industry")} />
@@ -136,7 +136,7 @@ function NewEmployerPage() {
             <Labelled label="Headquarters" htmlFor="emp-hq">
               <Input id="emp-hq" value={headquarters} onChange={(e) => setHeadquarters(e.target.value)} placeholder="e.g. Ikoyi, Lagos" />
             </Labelled>
-            <Labelled label="Website" htmlFor="emp-web" error={show("website")} hint="We check staff emails against it when you hand the page off.">
+            <Labelled label="Website" htmlFor="emp-web" error={show("website")} hint="We check staff emails against it when you hand the profile off.">
               <Input id="emp-web" type="url" value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="https://www.mtn.ng" />
             </Labelled>
             <Labelled label="About" htmlFor="emp-about" hint={`${about.length}/600`}>
@@ -151,7 +151,7 @@ function NewEmployerPage() {
             </Labelled>
           </Group>
 
-          <Group title="Where its jobs come from" description="The team copies new roles from here and posts them on the page.">
+          <Group title="Where its jobs come from" description="The team copies new roles from here and posts them on the profile.">
             <Labelled
               label="Careers page"
               htmlFor="emp-careers"
@@ -193,7 +193,7 @@ function NewEmployerPage() {
             </div>
           </div>
           <p className="mt-4 text-body2 text-muted-foreground">
-            Visitors see the page is run by Jobs Region for the employer. Once their staff take it over, the badge goes and it shows as a verified business.
+            Visitors see the profile is run by Jobs Region for the employer. Once their staff take it over, the badge goes and it shows as a verified business.
           </p>
         </aside>
       </form>

@@ -82,7 +82,7 @@ function EmployersPage() {
   const header = (
     <PageHeader
       title="Employers"
-      description="Company pages on Jobs Region. Create a page for an employer who isn't here yet, post their jobs for them, and hand it over when they're ready."
+      description="Hiring profiles on Jobs Region. Create one for an employer who isn't here yet, post their jobs for them, and hand it over when they're ready."
       actions={<Button onClick={() => navigate("/employers/new")}>Create employer</Button>}
     />
   )
@@ -101,8 +101,8 @@ function EmployersPage() {
         {header}
         <EmptyState
           icon={Building2}
-          title="No employer pages yet"
-          description="Create a page for a company and post its jobs from its careers page."
+          title="No hiring profiles yet"
+          description="Create a hiring profile for a company and post its jobs from its careers page."
           action={<Button onClick={() => navigate("/employers/new")}>Create employer</Button>}
         />
       </div>
@@ -123,7 +123,7 @@ function EmployersPage() {
                 {claims.length === 1 ? "1 claim request" : `${claims.length} claim requests`} to review
               </p>
               <p className="text-body2 text-muted-foreground">
-                People asked from the app or website to take over their company's page. Check they work there, then approve to invite them as Owner.
+                People asked from the app or website to take over their company's hiring profile. Check they work there, then approve to invite them as Owner.
               </p>
               <ul className="mt-3 divide-y divide-border border-t border-border">
                 {claims.slice(0, 3).map(({ page, claim }) => (
@@ -181,7 +181,7 @@ function EmployersPage() {
 
       {rows.length === 0 ? (
         <div className="border-t border-border py-16 text-center">
-          <p className="heading-card">No employer pages match</p>
+          <p className="heading-card">No hiring profiles match</p>
           <p className="mt-1 text-body2 text-muted-foreground">Try a different search or show all pages.</p>
         </div>
       ) : (
@@ -189,7 +189,7 @@ function EmployersPage() {
           <TableHeader>
             <TableRow className="hover:bg-transparent">
               <SortHead label="Employer" sortKey="name" sort={t.sort} onSort={t.toggleSort} />
-              <SortHead label="Runs the page" sortKey="runs" sort={t.sort} onSort={t.toggleSort} />
+              <SortHead label="Runs the profile" sortKey="runs" sort={t.sort} onSort={t.toggleSort} />
               <SortHead label="Open jobs" sortKey="jobs" sort={t.sort} onSort={t.toggleSort} align="right" />
               <SortHead label="Followers" sortKey="followers" sort={t.sort} onSort={t.toggleSort} align="right" />
               <SortHead label="Last updated" sortKey="updated" sort={t.sort} onSort={t.toggleSort} />
@@ -220,7 +220,7 @@ function EmployersPage() {
                 <TableCell className="text-right">
                   <RowMenu
                     items={[
-                      { label: "Open page", onSelect: () => navigate(`/employers/${e.id}`) },
+                      { label: "Open profile", onSelect: () => navigate(`/employers/${e.id}`) },
                       ...(e.management === "managed"
                         ? [
                             { label: `Post a job for ${e.name}`, onSelect: () => navigate(`/jobs/new?employer=${e.id}`) },

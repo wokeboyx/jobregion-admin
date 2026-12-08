@@ -123,7 +123,7 @@ function CompanyPageLink({ names }: { names: string[] }) {
   if (!page)
     return (
       <p className="mt-6 text-body2 text-muted-foreground">
-        No company page linked yet. Pages Jobs Region runs for employers are in{" "}
+        No company hiring profile linked yet. Ones Jobs Region runs for employers are in{" "}
         <Link to="/employers" className="font-semibold text-foreground underline underline-offset-2">
           Employers
         </Link>
@@ -135,7 +135,7 @@ function CompanyPageLink({ names }: { names: string[] }) {
       <EmployerLogo page={page} />
       <span className="min-w-0 flex-1">
         <span className="block text-body1 font-semibold text-foreground">{page.name}</span>
-        <span className="block text-body2 text-muted-foreground">Company page · jobsregion.com/{page.handle}</span>
+        <span className="block text-body2 text-muted-foreground">Company hiring profile · jobsregion.com/{page.handle}</span>
       </span>
       <ManagementBadge management={page.management} />
     </Link>
@@ -146,7 +146,7 @@ export function EmployerOverview({ user, employer }: { user: UserAccount; employ
   const c = employer.company
   return (
     <Section
-      title="Employer profile"
+      title="Hiring profile"
       description={employer.type === "business" ? `Hires as a business${c ? `: ${c.name}` : ""}.` : "Hires as an individual."}
     >
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">

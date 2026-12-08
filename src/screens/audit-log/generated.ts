@@ -17,7 +17,7 @@ export const AUDIT_CATEGORY_LABEL: Record<AuditCategory, string> = {
   settings: "Settings",
   team: "Team",
   content: "Content",
-  employers: "Employer pages",
+  employers: "Hiring profiles",
 }
 
 export interface AuditRow {
@@ -141,7 +141,7 @@ function makeAction(category: AuditCategory): Pick<AuditRow, "action" | "target"
     }
     case "employers": {
       const e = pick(employerPages)
-      return { action: "Edited employer page", target: { label: e.name, to: `/employers/${e.id}` } }
+      return { action: "Edited hiring profile", target: { label: e.name, to: `/employers/${e.id}` } }
     }
     case "content": {
       const b = pick(blogPosts)

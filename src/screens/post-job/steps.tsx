@@ -76,7 +76,7 @@ export function PostAsStep({ d, set }: StepProps) {
   }, [query])
   return (
     <>
-      <Head title="Who is posting this job?">Post it as Jobs Region, for a company page we manage, or on behalf of an employer who asked for help.</Head>
+      <Head title="Who is posting this job?">Post it as Jobs Region, for a hiring profile we manage, or on behalf of an employer who asked for help.</Head>
       <div role="radiogroup" aria-label="Post as" className="flex flex-col gap-3">
         <WideTile
           on={d.postAs === "official"}
@@ -89,7 +89,7 @@ export function PostAsStep({ d, set }: StepProps) {
         <WideTile
           on={d.postAs === "employer"}
           onClick={() => set({ postAs: "employer", userId: undefined })}
-          title="For a company page we manage"
+          title="For a hiring profile we manage"
           icon={<Building2 className="size-9" strokeWidth={1.5} />}
         >
           For employers like MTN that aren't on Jobs Region yet. The job shows on their page, marked Managed by Jobs Region.
@@ -164,11 +164,11 @@ function ManagedEmployerPicker({ d, set }: StepProps) {
   const list = managedEmployers()
   return (
     <section className="flex animate-[rise_.2s_ease-out] flex-col gap-3 border-t border-border pt-6">
-      <h2 className="heading-card">Choose the company page</h2>
+      <h2 className="heading-card">Choose the hiring profile</h2>
       {list.length === 0 ? (
-        <p className="py-6 text-center text-body1 text-muted-foreground">No company pages are managed by Jobs Region right now.</p>
+        <p className="py-6 text-center text-body1 text-muted-foreground">No hiring profiles are managed by Jobs Region right now.</p>
       ) : (
-        <ul role="radiogroup" aria-label="Company page" className="divide-y divide-border">
+        <ul role="radiogroup" aria-label="Hiring profile" className="divide-y divide-border">
           {list.map((e) => {
             const on = d.employerId === e.id
             return (

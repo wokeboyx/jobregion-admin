@@ -47,7 +47,7 @@ const REMOVE_REASONS = [
 
 type DetailTab = "overview" | "jobs" | "reviews" | "promotions" | "analytics" | "verification" | "info"
 
-const SIDE_LABEL: Record<Side, string> = { seeker: "Job seeker profile", employer: "Employer profile" }
+const SIDE_LABEL: Record<Side, string> = { seeker: "Job seeker profile", employer: "Hiring profile" }
 
 function VerificationTimeline({ user }: { user: UserAccount }) {
   return (
@@ -145,7 +145,7 @@ function UserDetailPage() {
     sides.length === 0
       ? `${firstName} hasn't set up either side yet.`
       : missing === "employer"
-        ? `No employer profile yet. ${firstName} only uses Jobs Region to find work.`
+        ? `No hiring profile yet. ${firstName} only uses Jobs Region to find work.`
         : missing === "seeker"
           ? `No job seeker profile yet. ${firstName} only uses Jobs Region to hire.`
           : `${firstName} uses both sides of Jobs Region. Switch to see each profile.`

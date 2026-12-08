@@ -8,7 +8,7 @@
 
 export type EmailGroup = "start" | "verification" | "seekers" | "hiring" | "hires" | "company" | "money" | "safety"
 export type EmailStatus = "Active" | "Draft"
-export type EmailAudience = "Everyone" | "Job seekers" | "Employers" | "Pro members" | "Company page team"
+export type EmailAudience = "Everyone" | "Job seekers" | "Employers" | "Pro members" | "Hiring profile team"
 export type AlsoSentAs = "Push" | "In-app" | "SMS"
 
 export interface EmailTemplate {
@@ -46,7 +46,7 @@ export const EMAIL_GROUPS: { key: EmailGroup; title: string; description: string
   { key: "seekers", title: "Jobs for job seekers", description: "Alerts, applications and saved jobs." },
   { key: "hiring", title: "Hiring", description: "Posting a job, review, applicants and closing." },
   { key: "hires", title: "Hires and reviews", description: "Confirming who got the job, then reviews." },
-  { key: "company", title: "Company pages", description: "Claims, team invites and hand-offs." },
+  { key: "company", title: "Hiring profiles", description: "Claims, team invites and hand-offs." },
   { key: "money", title: "Money", description: "Pro membership and promotions." },
   { key: "safety", title: "Account and safety", description: "Sign-ins, reports and suspensions." },
 ]
@@ -59,7 +59,7 @@ export const VARIABLES: Record<string, { label: string; sample: string }> = {
   job_pay: { label: "Job pay", sample: "₦25,000" },
   employer_name: { label: "Employer name", sample: "CleanPro Services" },
   applicant_name: { label: "Applicant or worker name", sample: "Ngozi Adeyemi" },
-  company_name: { label: "Company page name", sample: "CleanPro Services" },
+  company_name: { label: "Hiring profile name", sample: "CleanPro Services" },
   role: { label: "Team role", sample: "Recruiter" },
   invited_by: { label: "Person who sent the invite", sample: "Tolu Bankole" },
   id_type: { label: "ID type", sample: "National ID (NIN slip)" },
@@ -285,7 +285,7 @@ export const emailTemplates: EmailTemplate[] = [
     id: "followed-company-posted",
     group: "seekers",
     name: "Company you follow posted a job",
-    trigger: "A company page they follow has a new job approved",
+    trigger: "A hiring profile they follow has a new job approved",
     audience: "Job seekers",
     essential: false,
     status: "Draft",
@@ -446,7 +446,7 @@ export const emailTemplates: EmailTemplate[] = [
     id: "claim-received",
     group: "company",
     name: "Page claim received",
-    trigger: "Someone asks to take over a page Jobs Region manages",
+    trigger: "Someone asks to take over a hiring profile Jobs Region manages",
     audience: "Employers",
     essential: true,
     subject: "We got your request for {{company_name}}",
@@ -457,23 +457,23 @@ export const emailTemplates: EmailTemplate[] = [
   T({
     id: "claim-approved",
     group: "company",
-    name: "Claim approved: run your page",
+    name: "Claim approved: run your hiring profile",
     trigger: "An admin approves a claim and invites them as Owner",
     audience: "Employers",
     essential: true,
     subject: "You can now run {{company_name}} on Jobs Region",
-    preheader: "Accept the invite to become the page Owner.",
+    preheader: "Accept the invite to become the profile Owner.",
     heading: "{{company_name}} is ready for you",
-    body: "Hi {{first_name}}, we checked your request and you can now run **{{company_name}}**'s page.\n\nAccept the invite to become the Owner. You can then edit the page, post jobs and add your team.\n\nThe invite expires in 7 days.",
+    body: "Hi {{first_name}}, we checked your request and you can now run **{{company_name}}**'s hiring profile.\n\nAccept the invite to become the Owner. You can then edit the profile, post jobs and add your team.\n\nThe invite expires in 7 days.",
     button: { label: "Accept and open page", url: "jobsregion.com/company/invite" },
     alsoSentAs: ["In-app"],
   }),
   T({
     id: "team-invite",
     group: "company",
-    name: "Invite to a company page",
+    name: "Invite to a hiring profile",
     trigger: "A page Owner or Admin invites someone as Owner, Admin or Recruiter",
-    audience: "Company page team",
+    audience: "Hiring profile team",
     essential: true,
     subject: "{{invited_by}} invited you to join {{company_name}}",
     preheader: "Join as {{role}} to post jobs and reply to applicants.",
@@ -485,13 +485,13 @@ export const emailTemplates: EmailTemplate[] = [
     id: "page-handed-over",
     group: "company",
     name: "Page handed over",
-    trigger: "Jobs Region finishes handing a managed page to the company",
-    audience: "Company page team",
+    trigger: "Jobs Region finishes handing a managed hiring profile to the company",
+    audience: "Hiring profile team",
     essential: true,
     subject: "{{company_name}}'s page is now yours",
     preheader: "Jobs Region no longer manages it. Here's what moved over.",
     heading: "The page is all yours",
-    body: "Hi {{first_name}}, Jobs Region has handed **{{company_name}}**'s page over to you.\n\nYour open jobs, followers and reviews all moved with it. From now on, only your team can edit the page.",
+    body: "Hi {{first_name}}, Jobs Region has handed **{{company_name}}**'s hiring profile over to you.\n\nYour open jobs, followers and reviews all moved with it. From now on, only your team can edit the profile.",
     rows: [
       ["Open jobs", "4"],
       ["Followers", "1,208"],

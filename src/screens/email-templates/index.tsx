@@ -14,7 +14,7 @@ import { ChannelList, StatusDot } from "./parts"
 type TabKey = "all" | EmailStatus
 
 const ALL_AUDIENCES = "All audiences"
-const AUDIENCES: EmailAudience[] = ["Everyone", "Job seekers", "Employers", "Pro members", "Company page team"]
+const AUDIENCES: EmailAudience[] = ["Everyone", "Job seekers", "Employers", "Pro members", "Hiring profile team"]
 
 function EmailTemplatesPage() {
   const navigate = useNavigate()

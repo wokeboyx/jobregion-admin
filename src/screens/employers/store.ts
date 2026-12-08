@@ -118,10 +118,10 @@ export const employerActions = {
       admins: [],
       invites: [],
       claims: [],
-      activity: [{ id: uid("act"), at, adminId: currentAdminId, text: "Created the page as Managed by Jobs Region" }],
+      activity: [{ id: uid("act"), at, adminId: currentAdminId, text: "Created the hiring profile as Managed by Jobs Region" }],
     }
     setPages((ps) => [page, ...ps])
-    addAuditRow({ adminId: currentAdminId, action: "Created employer page", category: "employers", target: { label: page.name, to: `/employers/${id}` }, timestamp: at })
+    addAuditRow({ adminId: currentAdminId, action: "Created hiring profile", category: "employers", target: { label: page.name, to: `/employers/${id}` }, timestamp: at })
     return id
   },
 
@@ -135,7 +135,7 @@ export const employerActions = {
 
   sendInvite(id: string, input: { name: string; email: string; role: PageRole }) {
     const invite = newInvite(input)
-    change(id, `Invited ${invite.name} (${invite.email}) as ${invite.role} to take over the page`, (p) => ({ invites: [invite, ...p.invites] }))
+    change(id, `Invited ${invite.name} (${invite.email}) as ${invite.role} to take over the hiring profile`, (p) => ({ invites: [invite, ...p.invites] }))
   },
 
   resendInvite(id: string, invite: HandoffInvite) {

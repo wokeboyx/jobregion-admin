@@ -147,7 +147,7 @@ function ProfileSection({ page }: { page: EmployerPage }) {
   return (
     <Section
       title="Profile"
-      description={readOnly ? `${page.name}'s team edits their profile. You can see it but not change it.` : "What people see on the page in the app and on the website."}
+      description={readOnly ? `${page.name}'s team edits their profile. You can see it but not change it.` : "What people see on the hiring profile in the app and on the website."}
     >
       <div className="-mt-5">
         <EditableRow label="Company name" value={page.name} {...row("name")} onSave={() => draft.name.trim() && save({ name: draft.name.trim() }, "the company name")}>
@@ -204,7 +204,7 @@ function JobsSection({ page }: { page: EmployerPage }) {
   const managed = page.management === "managed"
   return (
     <Section
-      title="Jobs on this page"
+      title="Jobs on this profile"
       description={
         managed
           ? `${openJobCount(page)} open. The team posts them from ${page.careersUrl ? domainOf(page.careersUrl) + "'s careers page" : "the employer's careers page"}.`
@@ -267,8 +267,8 @@ function AdminsSection({ page }: { page: EmployerPage }) {
       title="Page admins"
       description={
         managed
-          ? "Only the Jobs Region team can edit this page. The employer's staff are added when you hand it off."
-          : `${page.name}'s staff run the page. Jobs Region keeps read-only access to help them.`
+          ? "Only the Jobs Region team can edit this profile. The employer's staff are added when you hand it off."
+          : `${page.name}'s staff run the profile. Jobs Region keeps read-only access to help them.`
       }
     >
       <ul className="divide-y divide-border border-y border-border">
@@ -280,7 +280,7 @@ function AdminsSection({ page }: { page: EmployerPage }) {
                   <p className="text-body1 font-semibold text-foreground">{a.name}</p>
                   <p className="truncate text-body2 text-muted-foreground">{a.email}</p>
                 </div>
-                <span className="text-body2 text-foreground">{a.id === page.createdById ? "Created the page" : "Jobs Region team"}</span>
+                <span className="text-body2 text-foreground">{a.id === page.createdById ? "Created the profile" : "Jobs Region team"}</span>
               </li>
             ))
           : page.admins.map((a) => (
@@ -302,7 +302,7 @@ function AdminsSection({ page }: { page: EmployerPage }) {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-body1 font-semibold text-foreground">Jobs Region support</p>
-              <p className="text-body2 text-muted-foreground">Can see the page and its jobs to help when asked. Can't edit or post.</p>
+              <p className="text-body2 text-muted-foreground">Can see the profile and its jobs to help when asked. Can't edit or post.</p>
             </div>
             <span className="text-body2 text-foreground">Read-only</span>
           </li>
@@ -371,7 +371,7 @@ function InviteForm({ page }: { page: EmployerPage }) {
         </Labelled>
       </div>
       <div className="mt-5">
-        <p className="mb-2 text-sm font-semibold text-foreground">Role on the page</p>
+        <p className="mb-2 text-sm font-semibold text-foreground">Role on the profile</p>
         <div role="radiogroup" aria-label="Role" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {PAGE_ROLES.map((r) => (
             <label
@@ -466,7 +466,7 @@ function InvitesTable({ page, invites }: { page: EmployerPage; invites: HandoffI
         onClose={() => setCancelling(null)}
         tone="destructive"
         title="Cancel this invite?"
-        description={`The link in ${cancelling?.name ?? "their"}'s email stops working. Jobs Region keeps running the page.`}
+        description={`The link in ${cancelling?.name ?? "their"}'s email stops working. Jobs Region keeps running the profile.`}
         confirmLabel="Cancel invite"
         cancelLabel="Keep it"
         onConfirm={() => cancelling && employerActions.cancelInvite(page.id, cancelling)}
@@ -483,7 +483,7 @@ function ClaimRequests({ page }: { page: EmployerPage }) {
   return (
     <SubSection title={`Claim requests (${claims.length})`}>
       <p className="-mt-2 mb-4 text-body2 text-muted-foreground">
-        Asked from the app or website to take over this page. Approving sends them an invite as Owner.
+        Asked from the app or website to take over this profile. Approving sends them an invite as Owner.
       </p>
       <ul className="space-y-3">
         {claims.map((c) => {
@@ -528,7 +528,7 @@ function ClaimRequests({ page }: { page: EmployerPage }) {
         onClose={() => setDeclining(null)}
         tone="destructive"
         title={`Decline ${claim?.name ?? "this request"}?`}
-        description="We email them to say we couldn't confirm they can run the page, and to reply from a work email if they think that's wrong."
+        description="We email them to say we couldn't confirm they can run the profile, and to reply from a work email if they think that's wrong."
         confirmLabel="Decline request"
         onConfirm={() => claim && employerActions.declineClaim(page.id, claim)}
       />
@@ -544,7 +544,7 @@ function HandoffSection({ page }: { page: EmployerPage }) {
 
   if (!managed) {
     return (
-      <Section title="Hand-off" description={page.handedOffAt ? `Handed off on ${longDate(page.handedOffAt)}.` : `${page.name} set up this page themselves.`}>
+      <Section title="Hand-off" description={page.handedOffAt ? `Handed off on ${longDate(page.handedOffAt)}.` : `${page.name} set up this profile themselves.`}>
         <div className="rounded-xl border border-border p-6">
           <div className="flex flex-wrap items-start gap-4">
             <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-success/12 text-success">
@@ -553,7 +553,7 @@ function HandoffSection({ page }: { page: EmployerPage }) {
             <div className="min-w-0 flex-1">
               <p className="heading-card">Run by the employer</p>
               <p className="mt-1 max-w-2xl text-body2 text-muted-foreground">
-                {owner ? `${owner.name} (${owner.email}) owns the page. ` : ""}It shows as a verified business, with no Managed by Jobs Region badge. Jobs Region has
+                {owner ? `${owner.name} (${owner.email}) owns the profile. ` : ""}It shows as a verified business, with no Managed by Jobs Region badge. Jobs Region has
                 read-only access for support.
               </p>
             </div>
@@ -573,10 +573,10 @@ function HandoffSection({ page }: { page: EmployerPage }) {
           open={takingBack}
           onClose={() => setTakingBack(false)}
           title={`Take back ${page.name}?`}
-          description={`${page.name}'s staff lose admin access and the page shows "Managed by Jobs Region" again. Jobs, followers and reviews stay. We email the Owner to say why.`}
+          description={`${page.name}'s staff lose admin access and the profile shows "Managed by Jobs Region" again. Jobs, followers and reviews stay. We email the Owner to say why.`}
           reasons={["The employer asked us to", "Their staff have left the company", "The page broke our rules", "Something else"]}
           confirmLabel="Take back management"
-          successTitle="Jobs Region runs this page again"
+          successTitle="Jobs Region runs this profile again"
           successDescription="The employer's staff have been removed as admins and the Owner has been emailed."
           onSubmit={(reason, details) => employerActions.takeBack(page.id, [reason, details.trim()].filter(Boolean).join(". "))}
         />
@@ -587,20 +587,20 @@ function HandoffSection({ page }: { page: EmployerPage }) {
   return (
     <Section
       title="Hand off to the employer"
-      description={`When ${page.name} is ready to run this page, invite their staff. The first person to accept becomes the Owner.`}
+      description={`When ${page.name} is ready to run this profile, invite their staff. The first person to accept becomes the Owner.`}
     >
       <div className="grid grid-cols-1 gap-6 rounded-xl bg-muted p-6 sm:grid-cols-2">
         <Fact icon={Users} title="Their staff become admins">
-          The people you invite edit the page and post jobs themselves.
+          The people you invite edit the profile and post jobs themselves.
         </Fact>
         <Fact icon={Briefcase} title="Everything stays">
-          Open jobs, {page.followers.toLocaleString()} followers and reviews move with the page.
+          Open jobs, {page.followers.toLocaleString()} followers and reviews move with the profile.
         </Fact>
         <Fact icon={ShieldCheck} title="The badge goes">
           It shows as a verified business run by {page.name}, not Managed by Jobs Region.
         </Fact>
         <Fact icon={Eye} title="We keep support access">
-          Jobs Region can see the page to help, and can take it back if needed.
+          Jobs Region can see the profile to help, and can take it back if needed.
         </Fact>
       </div>
 
@@ -627,7 +627,7 @@ function ActivitySection({ page }: { page: EmployerPage }) {
   return (
     <Section
       title="Activity"
-      description="Everything done on this page. It's also in the audit log."
+      description="Everything done on this profile. It's also in the audit log."
       action={
         <Link to="/audit-log" className="text-body2 font-semibold text-foreground underline underline-offset-2">
           Open audit log
@@ -696,7 +696,7 @@ function StatusCard({ page }: { page: EmployerPage }) {
         </div>
         <div className="mt-4 space-y-3">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-body2 text-muted-foreground">Runs the page</span>
+            <span className="text-body2 text-muted-foreground">Runs the profile</span>
             <ManagementBadge management={page.management} />
           </div>
           <div className="flex items-center justify-between gap-3">
@@ -752,7 +752,7 @@ function EmployerDetailPage() {
     return (
       <div>
         <PageHeader title="Employer" back={back} />
-        <EmptyState icon={Building2} title="Employer page not found" description="It may have been removed, or the link is wrong." />
+        <EmptyState icon={Building2} title="Hiring profile not found" description="It may have been removed, or the link is wrong." />
       </div>
     )
   }
@@ -790,8 +790,8 @@ function EmployerDetailPage() {
                 <ManagementBadge management={page.management} />
                 <p className="mt-2 text-body1 text-foreground">
                   {managed
-                    ? "Jobs Region runs this page. Jobs are posted by our team from the employer's careers page."
-                    : `${page.name}'s team runs this page and posts their own jobs. Jobs Region has read-only access for support.`}
+                    ? "Jobs Region runs this profile. Jobs are posted by our team from the employer's careers page."
+                    : `${page.name}'s team runs this profile and posts their own jobs. Jobs Region has read-only access for support.`}
                 </p>
                 {managed && claims > 0 && (
                   <a href="#handoff" onClick={(e) => (e.preventDefault(), document.getElementById("handoff")?.scrollIntoView({ behavior: "smooth" }))} className="mt-2 inline-flex items-center gap-1.5 text-body2 font-semibold text-brand underline underline-offset-2">
