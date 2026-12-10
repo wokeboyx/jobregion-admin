@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Briefcase, Plus, Search } from "lucide-react"
+import { Briefcase, Plus, Search, Upload } from "lucide-react"
 
 import { PageHeader } from "@/components/page-header"
 import { PillTabs } from "@/components/pill-tabs"
@@ -172,9 +172,14 @@ function JobsPage() {
         title="Jobs"
         description="Every job on Jobs Region, posted here or imported from job sources. Review new listings and act on reported ones."
         actions={
-          <Button onClick={() => navigate("/jobs/new")}>
-            <Plus /> Post a job
-          </Button>
+          <>
+            <Button variant="outline" onClick={() => navigate("/jobs/bulk")}>
+              <Upload /> Upload CSV
+            </Button>
+            <Button onClick={() => navigate("/jobs/new")}>
+              <Plus /> Post a job
+            </Button>
+          </>
         }
       />
 

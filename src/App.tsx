@@ -21,6 +21,7 @@ import ReportDetailPage from "@/screens/reports/detail"
 import CategoryDetailPage from "@/screens/categories/detail"
 import ReviewsPage from "@/screens/reviews"
 import PostJobPage from "@/screens/post-job"
+import BulkJobsPage from "@/screens/jobs/bulk"
 import JobSourcesPage from "@/screens/job-sources"
 import JobSourceDetailPage from "@/screens/job-sources/detail"
 import PaymentsPage from "@/screens/payments"
@@ -40,6 +41,7 @@ function App() {
         <Route index element={<DashboardPage />} />
         <Route path="jobs" element={<JobsPage />} />
         <Route path="jobs/new" element={<PostJobPage />} />
+        <Route path="jobs/bulk" element={<BulkJobsPage />} />
         <Route path="jobs/:id" element={<JobDetailPage />} />
         <Route path="job-sources" element={<JobSourcesPage />} />
         <Route path="job-sources/:id" element={<JobSourceDetailPage />} />

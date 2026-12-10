@@ -10,6 +10,7 @@ import {
   Hand,
   MailCheck,
   Plus,
+  Upload,
   ShieldCheck,
   Star,
   UserPlus,
@@ -212,10 +213,16 @@ function JobsSection({ page }: { page: EmployerPage }) {
       }
       action={
         managed && (
-          <Button variant="outline" onClick={() => navigate(`/jobs/new?employer=${page.id}`)}>
-            <Plus />
-            Post a job for {page.name}
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" onClick={() => navigate(`/jobs/bulk?employer=${page.id}`)}>
+              <Upload />
+              Upload CSV
+            </Button>
+            <Button variant="outline" onClick={() => navigate(`/jobs/new?employer=${page.id}`)}>
+              <Plus />
+              Post a job for {page.name}
+            </Button>
+          </div>
         )
       }
     >
