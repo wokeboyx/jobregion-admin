@@ -33,12 +33,16 @@ import NewEmployerPage from "@/screens/employers/new"
 import EmployerDetailPage from "@/screens/employers/detail"
 import EmailTemplatesPage from "@/screens/email-templates"
 import EmailTemplatePage from "@/screens/email-templates/detail"
+import AnalyticsPage from "@/screens/analytics"
+import ContentPage from "@/screens/content"
 
 function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<DashboardPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
+        <Route path="content" element={<ContentPage />} />
         <Route path="jobs" element={<JobsPage />} />
         <Route path="jobs/new" element={<PostJobPage />} />
         <Route path="jobs/bulk" element={<BulkJobsPage />} />

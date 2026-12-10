@@ -10,6 +10,8 @@ export interface Member {
   email: string
   roles: UserRole[]
   planId: string
+  /** How often they pay: every month, or once a year at the yearly discount. */
+  interval: "Monthly" | "Yearly"
   active: boolean
   startDate: string
   /** Empty when cancelled. */
@@ -35,17 +37,26 @@ function generateMembers(count: number): Member[] {
     const start = ANCHOR - daysAgo * 86400000
     const legacy = daysAgo > 300 && rand() < 0.5
     const active = !legacy && rand() > 0.14
-    // Next billing: the next monthly anniversary of the start date after today.
-    const startDate = new Date(start)
-    const next = new Date(Date.UTC(2026, 6, startDate.getUTCDate()))
-    if (next.getTime() <= ANCHOR) next.setUTCMonth(next.getUTCMonth() + 1)
     const r = rand()
+    // About a third pay yearly; the legacy plan was monthly only.
+    const interval = !legacy && rand() < 0.34 ? "Yearly" : "Monthly"
+    // Next billing: the next monthly (or yearly) anniversary of the start date after today.
+    const startDate = new Date(start)
+    const next =
+      interval === "Yearly"
+        ? new Date(Date.UTC(2026, startDate.getUTCMonth(), startDate.getUTCDate()))
+        : new Date(Date.UTC(2026, 6, startDate.getUTCDate()))
+    while (next.getTime() <= ANCHOR) {
+      if (interval === "Yearly") next.setUTCFullYear(next.getUTCFullYear() + 1)
+      else next.setUTCMonth(next.getUTCMonth() + 1)
+    }
     return {
       id: `MEM-${String(i + 1).padStart(3, "0")}`,
       name: person.name,
       email: person.email,
       roles: r < 0.8 ? ["Worker"] : r < 0.93 ? ["Employer"] : ["Worker", "Employer"],
       planId: legacy ? "PLAN-02" : "PLAN-01",
+      interval,
       active,
       startDate: iso(start),
       nextBillingDate: active ? iso(next.getTime()) : "",
@@ -66,6 +77,8 @@ export const members: Member[] = [
         email: user.email,
         roles: user.roles,
         planId: s.planId,
+        // Hand-written subscribers billed a year after they started are on the yearly plan.
+        interval: s.nextBillingDate.startsWith("2027") ? "Yearly" : "Monthly",
         active,
         startDate: s.startDate,
         nextBillingDate: active ? s.nextBillingDate : "",

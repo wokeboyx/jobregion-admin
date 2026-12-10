@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { Check, X, Crown } from "lucide-react"
+import { Crown } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"
@@ -9,86 +9,23 @@ import { PageHeader } from "@/components/page-header"
 import { PillTabs } from "@/components/pill-tabs"
 import { FilterBar } from "@/components/filter-bar"
 import { ConfirmationDialog } from "@/components/confirmation-dialog"
-import { FormDialog, FormField } from "@/components/form-dialog"
 import { Pagination } from "@/components/pagination"
 import { BulkAction, BulkBar, Checkbox, SelectHead, SortHead } from "@/components/data-table"
 import { EmptyState, ErrorState } from "@/components/page-state"
-import { SelectMenu } from "@/components/ui/select-menu"
 import { cn } from "@/lib/utils"
 import { useTable } from "@/lib/use-table"
 import { usePreviewState } from "@/lib/preview-state"
-import {
-  subscriptionPlans as initialPlans,
-  type SubscriptionPlan,
-} from "@/lib/mock-data"
+import { naira, subscriptionPlans as initialPlans } from "@/lib/mock-data"
 import { members, type Member } from "./members"
+import { PricingTab } from "./pricing-tab"
+import { usePricing, yearlyPrices } from "./pricing"
 
 const TABS = [
-  { key: "plans", label: "Plans" },
+  { key: "pricing", label: "Price and features" },
   { key: "subscribers", label: "Members" },
 ] as const
 
 type TabKey = (typeof TABS)[number]["key"]
-
-const BILLING_OPTIONS: SubscriptionPlan["billingPeriod"][] = ["Monthly", "Yearly"]
-const AUDIENCE_OPTIONS: SubscriptionPlan["audience"][] = ["Worker", "Employer", "Both"]
-
-function BenefitsEditor({
-  benefits,
-  onChange,
-}: {
-  benefits: string[]
-  onChange: (next: string[]) => void
-}) {
-  return (
-    <div className="space-y-2">
-      <p className="text-body2 font-semibold text-foreground">Benefits</p>
-      <div className="space-y-2">
-        {benefits.map((value, i) => (
-          <div key={i} className="flex items-center gap-1.5">
-            <input
-              value={value}
-              onChange={(e) => onChange(benefits.map((b, idx) => (idx === i ? e.target.value : b)))}
-              placeholder={`Benefit ${i + 1}`}
-              className="h-12 w-full rounded-md border border-input bg-card px-4 text-body2 text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-foreground"
-            />
-            {benefits.length > 1 && (
-              <button
-                type="button"
-                aria-label="Remove benefit"
-                onClick={() => onChange(benefits.filter((_, idx) => idx !== i))}
-                className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted"
-              >
-                <X className="size-4" />
-              </button>
-            )}
-          </div>
-        ))}
-      </div>
-      <button
-        type="button"
-        onClick={() => onChange([...benefits, ""])}
-        className="text-body2 font-semibold text-foreground underline underline-offset-2"
-      >
-        Add another benefit
-      </button>
-    </div>
-  )
-}
-
-function SelectField({
-  value,
-  onChange,
-  options,
-}: {
-  value: string
-  onChange: (v: string) => void
-  options: string[]
-}) {
-  return (
-    <SelectMenu variant="field" value={value} onChange={onChange} options={options} />
-  )
-}
 
 /** Airbnb Earnings style number: small grey label, big bold figure. */
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
@@ -101,228 +38,8 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
   )
 }
 
-function PlansTab({ addOpen, setAddOpen }: { addOpen: boolean; setAddOpen: (open: boolean) => void }) {
-  const [plans, setPlans] = useState<SubscriptionPlan[]>(initialPlans)
-
-  const [draftBenefits, setDraftBenefits] = useState<string[]>([""])
-  const [draftBilling, setDraftBilling] = useState<SubscriptionPlan["billingPeriod"]>("Monthly")
-  const [draftAudience, setDraftAudience] = useState<SubscriptionPlan["audience"]>("Worker")
-
-  const [editPlan, setEditPlan] = useState<SubscriptionPlan | null>(null)
-  const [editBenefits, setEditBenefits] = useState<string[]>([""])
-  const [editBilling, setEditBilling] = useState<SubscriptionPlan["billingPeriod"]>("Monthly")
-  const [editAudience, setEditAudience] = useState<SubscriptionPlan["audience"]>("Worker")
-
-  const [deletePlanId, setDeletePlanId] = useState<string | null>(null)
-
-  const resetAddForm = () => {
-    setDraftBenefits([""])
-    setDraftBilling("Monthly")
-    setDraftAudience("Worker")
-  }
-
-  const openEdit = (plan: SubscriptionPlan) => {
-    setEditPlan(plan)
-    setEditBenefits(plan.benefits.length > 0 ? plan.benefits : [""])
-    setEditBilling(plan.billingPeriod)
-    setEditAudience(plan.audience)
-  }
-
-  const { state: previewState, setState: setPreviewState } = usePreviewState()
-  const isEmpty = previewState === "empty" || previewState === "no-results" || plans.length === 0
-
-  return (
-    <div>
-      {previewState === "error" ? (
-        <ErrorState onRetry={() => setPreviewState("default")} />
-      ) : isEmpty ? (
-        <EmptyState
-          icon={Crown}
-          title="No plans yet"
-          description="Create a plan to offer Pro in the app."
-          action={<Button onClick={() => setAddOpen(true)}>Add plan</Button>}
-        />
-      ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {plans.map((plan) => {
-            const active = plan.status === "success"
-            return (
-              <div
-                key={plan.id}
-                className="flex flex-col rounded-xl border border-border bg-card p-8 transition-shadow hover:shadow-card"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="heading-card">{plan.name}</p>
-                    <p className="mt-0.5 text-body2 text-muted-foreground">For {plan.audience === "Both" ? "everyone" : `${plan.audience.toLowerCase()}s`}</p>
-                  </div>
-                  <span className="inline-flex shrink-0 items-center gap-2 text-body2 text-foreground">
-                    <span className={cn("size-2 rounded-full", active ? "bg-success" : "bg-muted-foreground/50")} />
-                    {plan.statusLabel}
-                  </span>
-                </div>
-
-                <p className={cn("mt-5", !active && "opacity-50")}>
-                  <span className="text-h3 font-bold leading-none tracking-tight text-foreground">{plan.price}</span>
-                  <span className="text-body1 text-muted-foreground"> / {plan.billingPeriod === "Monthly" ? "month" : "year"}</span>
-                </p>
-
-                <ul className={cn("mt-6 space-y-3 border-t border-border pt-6", !active && "opacity-50")}>
-                  {plan.benefits.map((b) => (
-                    <li key={b} className="flex items-start gap-3 text-body1 text-foreground">
-                      <Check className="mt-0.5 size-4 shrink-0" strokeWidth={2.5} />
-                      {b}
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-auto flex items-center gap-2 pt-8">
-                  <Button size="lg" className="flex-1" onClick={() => openEdit(plan)}>
-                    Edit
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="lg"
-                    onClick={() =>
-                      setPlans((ps) =>
-                        ps.map((p) =>
-                          p.id === plan.id
-                            ? p.status === "success"
-                              ? { ...p, status: "neutral", statusLabel: "Archived" }
-                              : { ...p, status: "success", statusLabel: "Active" }
-                            : p,
-                        ),
-                      )
-                    }
-                  >
-                    {active ? "Archive" : "Reactivate"}
-                  </Button>
-                  <Button variant="destructive" size="lg" className="px-4" onClick={() => setDeletePlanId(plan.id)}>
-                    Delete
-                  </Button>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
-
-      <FormDialog
-        open={addOpen}
-        onClose={() => {
-          setAddOpen(false)
-          resetAddForm()
-        }}
-        title="Add plan"
-        description="Create a new membership plan."
-        submitLabel="Create plan"
-        onSubmit={() => {
-          const nameInput = document.getElementById("new-plan-name") as HTMLInputElement | null
-          const priceInput = document.getElementById("new-plan-price") as HTMLInputElement | null
-          const name = nameInput?.value.trim()
-          const price = priceInput?.value.trim()
-          if (!name || !price) return
-          const benefits = draftBenefits.map((b) => b.trim()).filter(Boolean)
-          setPlans((ps) => [
-            ...ps,
-            {
-              id: `PLAN-${Date.now()}`,
-              name,
-              price,
-              billingPeriod: draftBilling,
-              audience: draftAudience,
-              benefits,
-              status: "success",
-              statusLabel: "Active",
-            },
-          ])
-          resetAddForm()
-        }}
-      >
-        <FormField label="Plan name">
-          <input
-            id="new-plan-name"
-            placeholder="e.g. Jobs Region Pro"
-            className="h-12 w-full rounded-md border border-input bg-card px-4 text-body2 text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-foreground"
-          />
-        </FormField>
-        <FormField label="Price">
-          <input
-            id="new-plan-price"
-            placeholder="e.g. ₦2,500"
-            className="h-12 w-full rounded-md border border-input bg-card px-4 text-body2 text-foreground placeholder:text-muted-foreground outline-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-foreground"
-          />
-        </FormField>
-        <FormField label="Billing period">
-          <SelectField value={draftBilling} onChange={(v) => setDraftBilling(v as SubscriptionPlan["billingPeriod"])} options={BILLING_OPTIONS} />
-        </FormField>
-        <FormField label="Audience">
-          <SelectField value={draftAudience} onChange={(v) => setDraftAudience(v as SubscriptionPlan["audience"])} options={AUDIENCE_OPTIONS} />
-        </FormField>
-        <BenefitsEditor benefits={draftBenefits} onChange={setDraftBenefits} />
-      </FormDialog>
-
-      <FormDialog
-        open={editPlan !== null}
-        onClose={() => setEditPlan(null)}
-        title="Edit plan"
-        description="Update this plan's details."
-        submitLabel="Save changes"
-        onSubmit={() => {
-          const nameInput = document.getElementById("edit-plan-name") as HTMLInputElement | null
-          const priceInput = document.getElementById("edit-plan-price") as HTMLInputElement | null
-          const name = nameInput?.value.trim()
-          const price = priceInput?.value.trim()
-          if (!name || !price || !editPlan) return
-          const benefits = editBenefits.map((b) => b.trim()).filter(Boolean)
-          setPlans((ps) =>
-            ps.map((p) =>
-              p.id === editPlan.id
-                ? { ...p, name, price, billingPeriod: editBilling, audience: editAudience, benefits }
-                : p,
-            ),
-          )
-        }}
-      >
-        <FormField label="Plan name">
-          <input
-            id="edit-plan-name"
-            defaultValue={editPlan?.name}
-            className="h-12 w-full rounded-md border border-input bg-card px-4 text-body2 text-foreground outline-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-foreground"
-          />
-        </FormField>
-        <FormField label="Price">
-          <input
-            id="edit-plan-price"
-            defaultValue={editPlan?.price}
-            className="h-12 w-full rounded-md border border-input bg-card px-4 text-body2 text-foreground outline-none focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-foreground"
-          />
-        </FormField>
-        <FormField label="Billing period">
-          <SelectField value={editBilling} onChange={(v) => setEditBilling(v as SubscriptionPlan["billingPeriod"])} options={BILLING_OPTIONS} />
-        </FormField>
-        <FormField label="Audience">
-          <SelectField value={editAudience} onChange={(v) => setEditAudience(v as SubscriptionPlan["audience"])} options={AUDIENCE_OPTIONS} />
-        </FormField>
-        <BenefitsEditor benefits={editBenefits} onChange={setEditBenefits} />
-      </FormDialog>
-
-      <ConfirmationDialog
-        open={deletePlanId !== null}
-        onClose={() => setDeletePlanId(null)}
-        tone="destructive"
-        title="Delete this plan?"
-        description="Existing subscribers will keep their current plan name on record, but no one will be able to subscribe to it going forward. This cannot be undone."
-        confirmLabel="Delete plan"
-        onConfirm={() => {
-          if (deletePlanId) setPlans((ps) => ps.filter((p) => p.id !== deletePlanId))
-        }}
-      />
-    </div>
-  )
-}
-
 const ROLE_OPTIONS = ["Worker", "Employer"]
+const BILLING_FILTER = ["Monthly", "Yearly"]
 
 type MemberStatus = "all" | "active" | "cancelled"
 
@@ -337,27 +54,35 @@ function SubscribersTab() {
   const [search, setSearch] = useState("")
   const [roleFilter, setRoleFilter] = useState("All roles")
   const [planFilter, setPlanFilter] = useState("All plans")
+  const [billingFilter, setBillingFilter] = useState("All billing")
+  const pricing = usePricing()
+  const yearly = yearlyPrices(pricing)
+  /** What a member pays each time they're billed, and what that comes to per month. */
+  const priceOf = (m: Member) => {
+    if (m.planId !== "PLAN-01") {
+      const amount = Number(initialPlans.find((p) => p.id === m.planId)?.price.replace(/[^\d.]/g, "")) || 0
+      return { charge: amount, perMonth: amount }
+    }
+    return m.interval === "Yearly" ? { charge: yearly.billed, perMonth: yearly.perMonth } : { charge: pricing.monthly, perMonth: pricing.monthly }
+  }
   const [status, setStatus] = useState<MemberStatus>("all")
   const [confirmCancel, setConfirmCancel] = useState<string[] | null>(null)
 
   const planOptions = useMemo(() => initialPlans.map((p) => p.name), [])
 
-  const metrics = useMemo(() => {
+  // A few hundred rows, cheap enough to work out on every render (and it follows price changes).
+  const metrics = (() => {
     const active = list.filter((m) => m.active)
-    const monthly = active.reduce((sum, m) => {
-      const plan = initialPlans.find((p) => p.id === m.planId)
-      if (!plan) return sum
-      const amount = Number(plan.price.replace(/[^\d.]/g, "")) || 0
-      return sum + (plan.billingPeriod === "Yearly" ? amount / 12 : amount)
-    }, 0)
+    const monthly = active.reduce((sum, m) => sum + priceOf(m).perMonth, 0)
     return {
       total: list.length,
       active: active.length,
       monthly: Math.round(monthly),
+      yearly: active.filter((m) => m.interval === "Yearly").length,
       workers: active.filter((m) => m.roles.includes("Worker")).length,
       employers: active.filter((m) => m.roles.includes("Employer")).length,
     }
-  }, [list])
+  })()
 
   const scoped = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -365,10 +90,11 @@ function SubscribersTab() {
       const plan = initialPlans.find((p) => p.id === m.planId)
       if (roleFilter !== "All roles" && !m.roles.includes(roleFilter as "Worker" | "Employer")) return false
       if (planFilter !== "All plans" && plan?.name !== planFilter) return false
+      if (billingFilter !== "All billing" && m.interval !== billingFilter) return false
       if (query && !`${m.name} ${m.email}`.toLowerCase().includes(query)) return false
       return true
     })
-  }, [list, search, roleFilter, planFilter])
+  }, [list, search, roleFilter, planFilter, billingFilter])
 
   const { state: previewState, setState: setPreviewState } = usePreviewState()
   const rows = useMemo(() => {
@@ -404,7 +130,8 @@ function SubscribersTab() {
     { key: "active" as const, label: "Active", count: activeCount },
     { key: "cancelled" as const, label: "Cancelled", count: scoped.length - activeCount },
   ]
-  const filtered = search.trim() !== "" || roleFilter !== "All roles" || planFilter !== "All plans" || status !== "all"
+  const filtered =
+    search.trim() !== "" || roleFilter !== "All roles" || planFilter !== "All plans" || billingFilter !== "All billing" || status !== "all"
   const cancel = (ids: string[]) => {
     setList((ms) => ms.map((m) => (ids.includes(m.id) ? { ...m, active: false, nextBillingDate: "" } : m)))
     t.selection.clear()
@@ -416,8 +143,12 @@ function SubscribersTab() {
         <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
           <Stat label="Active members" value={metrics.active.toLocaleString()} note={`${metrics.total.toLocaleString()} all time`} />
           <Stat label="Monthly revenue" value={`₦${metrics.monthly.toLocaleString("en-NG")}`} note="From active members" />
-          <Stat label="Workers" value={metrics.workers.toLocaleString()} note="Active" />
-          <Stat label="Employers" value={metrics.employers.toLocaleString()} note="Active" />
+          <Stat
+            label="Paying yearly"
+            value={metrics.yearly.toLocaleString()}
+            note={`${metrics.active ? Math.round((metrics.yearly / metrics.active) * 100) : 0}% of active members`}
+          />
+          <Stat label="Job seekers · employers" value={`${metrics.workers.toLocaleString()} · ${metrics.employers.toLocaleString()}`} note="Active" />
         </div>
       </div>
 
@@ -430,6 +161,7 @@ function SubscribersTab() {
           filters={[
             { label: "All roles", options: ROLE_OPTIONS, value: roleFilter, onChange: setRoleFilter },
             { label: "All plans", options: planOptions, value: planFilter, onChange: setPlanFilter },
+            { label: "All billing", options: BILLING_FILTER, value: billingFilter, onChange: setBillingFilter },
           ]}
         />
       </div>
@@ -445,6 +177,7 @@ function SubscribersTab() {
               setSearch("")
               setRoleFilter("All roles")
               setPlanFilter("All plans")
+              setBillingFilter("All billing")
               setStatus("all")
             }}
             className="font-semibold text-foreground underline underline-offset-2"
@@ -509,11 +242,9 @@ function SubscribersTab() {
                   <TableCell className="whitespace-nowrap">{m.roles.join(" · ")}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     <span className="text-foreground">{plan?.name ?? "Removed plan"}</span>
-                    {plan && (
-                      <span className="block text-caption">
-                        {plan.price} / {plan.billingPeriod === "Monthly" ? "month" : "year"}
-                      </span>
-                    )}
+                    <span className="block text-caption">
+                      <span className="font-semibold text-foreground">{m.interval}</span> · {naira(priceOf(m).charge)} / {m.interval === "Monthly" ? "month" : "year"}
+                    </span>
                   </TableCell>
                   <TableCell>
                     <span className="inline-flex items-center gap-2 whitespace-nowrap text-foreground">
@@ -587,19 +318,17 @@ function SubscribersTab() {
 }
 
 function SubscriptionsPage() {
-  const [tab, setTab] = useState<TabKey>("plans")
-  const [addOpen, setAddOpen] = useState(false)
+  const [tab, setTab] = useState<TabKey>("pricing")
 
   return (
     <div>
       <PageHeader
         title="Pro membership"
-        description="Jobs Region Pro is the membership job seekers see in the app: instant alerts, a Pro badge and a place above free profiles. Price, length and perks are set here."
-        actions={tab === "plans" && <Button onClick={() => setAddOpen(true)}>Add plan</Button>}
+        description="Jobs Region Pro for job seekers and employers. Set the monthly price, the yearly discount and what Pro includes on each side."
       />
       <PillTabs options={TABS} value={tab} onChange={setTab} className="mb-10" />
 
-      {tab === "plans" && <PlansTab addOpen={addOpen} setAddOpen={setAddOpen} />}
+      {tab === "pricing" && <PricingTab />}
       {tab === "subscribers" && <SubscribersTab />}
     </div>
   )

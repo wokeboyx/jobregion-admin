@@ -19,6 +19,8 @@ import {
   Wallet,
   Send,
   SlidersHorizontal,
+  ChartColumn,
+  Share2,
   type LucideIcon,
 } from "lucide-react"
 
@@ -38,6 +40,7 @@ const GROUPS: { title?: string; items: Item[] }[] = [
   {
     items: [
       { to: "/", label: "Dashboard", icon: LayoutDashboard, end: true },
+      { to: "/analytics", label: "Analytics", icon: ChartColumn },
       { to: "/users", label: "Users", icon: Users, count: pendingVerification },
       { to: "/jobs", label: "Jobs", icon: Briefcase, count: jobsPendingReview },
       { to: "/reports", label: "Reports", icon: Flag, count: openReportCount },
@@ -64,6 +67,7 @@ const GROUPS: { title?: string; items: Item[] }[] = [
   {
     title: "Content",
     items: [
+      { to: "/content", label: "Social posts", icon: Share2 },
       { to: "/blog", label: "Blog", icon: Newspaper },
       { to: "/support", label: "Help Center", icon: LifeBuoy },
       { to: "/announcements", label: "Announcements", icon: Send },

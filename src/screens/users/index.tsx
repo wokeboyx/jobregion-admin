@@ -21,6 +21,7 @@ import { getUserBucket, type UserAccount, type UserBucket } from "@/lib/mock-dat
 import { statsLine } from "./user-stats"
 import { allUsers } from "./generated"
 import { sidesOf, type Side } from "./profiles"
+import { profileCountOf } from "./account-profiles"
 
 const TABS: { key: UserBucket; label: string }[] = [
   { key: "active", label: "Active" },
@@ -66,14 +67,17 @@ function VerifiedTick({ user, className }: { user: UserAccount; className?: stri
   return <BadgeCheck aria-label="Verified" className={cn("size-4 shrink-0 fill-foreground text-white", className)} />
 }
 
-function ProfilePills({ sides }: { sides: Side[] }) {
+function ProfilePills({ user }: { user: UserAccount }) {
+  const sides = sidesOf(user)
+  const count = profileCountOf(user)
   return (
-    <div className="flex gap-1.5">
+    <div className="flex items-center gap-1.5">
       {sides.map((s) => (
         <span key={s} className="rounded-full border border-input px-2.5 py-0.5 text-caption font-medium text-foreground">
           {SIDE_LABEL[s]}
         </span>
       ))}
+      {count > sides.length && <span className="whitespace-nowrap text-caption text-muted-foreground">{count} profiles</span>}
     </div>
   )
 }
@@ -93,7 +97,7 @@ function UserCard({ user, menu }: { user: UserAccount; menu: ReactNode }) {
         </div>
         <p className="mt-0.5 line-clamp-1 text-body2 text-muted-foreground">{user.location.split(",")[0]}</p>
         <div className="mt-2">
-          <ProfilePills sides={sidesOf(user)} />
+          <ProfilePills user={user} />
         </div>
         {user.verification !== "success" && (
           <div className="mt-2">
@@ -312,7 +316,7 @@ function UsersPage() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <ProfilePills sides={sidesOf(user)} />
+                      <ProfilePills user={user} />
                     </TableCell>
                     <TableCell>
                       <StatusDot status={user.verification} label={user.verificationLabel} />

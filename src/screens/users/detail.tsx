@@ -29,6 +29,8 @@ import { getUserStats } from "./user-stats"
 import { HireTable, IconRow, InfoRow, Pills, PromotionTable, ReviewList, Section, StatusDot, SubSection } from "./detail-parts"
 import { EmployerOverview, PostedJobsTable, SeekerOverview } from "./side-profiles"
 import { ProfileAnalytics } from "./profile-analytics"
+import { AllProfiles } from "./all-profiles"
+import { hiringProfilesOf, workProfilesOf } from "./account-profiles"
 
 const REJECT_REASONS = [
   "Blurry or unreadable ID photo",
@@ -116,6 +118,10 @@ function UserDetailPage() {
     )
   }
 
+  const workCount = workProfilesOf(user).length
+  const hireCount = hiringProfilesOf(user).length
+  const profileSummary =
+    workCount + hireCount === 0 ? "None" : [workCount && `${workCount} work`, hireCount && `${hireCount} hiring`].filter(Boolean).join(", ")
   const sides: Side[] = [...(seeker ? (["seeker"] as const) : []), ...(employer ? (["employer"] as const) : [])]
   const requested = params.get("side") as Side | null
   const side: Side | null = requested && sides.includes(requested) ? requested : (sides[0] ?? null)
@@ -148,7 +154,7 @@ function UserDetailPage() {
         ? `No hiring profile yet. ${firstName} only uses Jobs Region to find work.`
         : missing === "seeker"
           ? `No job seeker profile yet. ${firstName} only uses Jobs Region to hire.`
-          : `${firstName} uses both sides of Jobs Region. Switch to see each profile.`
+          : `${firstName} uses both sides of Jobs Region. Switch to see each side's first profile.`
 
   const tabDefs: { key: DetailTab; label: string }[] = [
     ...(side ? [{ key: "overview" as const, label: "Profile" }] : []),
@@ -222,7 +228,7 @@ function UserDetailPage() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-body1 text-muted-foreground">Profiles</span>
-              <span className="text-body2 text-foreground">{sides.length === 2 ? "Seeker and employer" : sides.length ? (sides[0] === "seeker" ? "Seeker" : "Employer") : "None"}</span>
+              <span className="text-body2 text-foreground">{profileSummary}</span>
             </div>
 
             {(bucket === "pending" || !removed) && (
@@ -264,7 +270,12 @@ function UserDetailPage() {
             <p className="mt-8 max-w-2xl text-body1 leading-relaxed text-foreground">{user.bio}</p>
           </section>
 
-          <div className="border-t border-border pt-8">
+          <AllProfiles user={user} onOpenMain={(s) => {
+            setSide(s)
+            document.getElementById("profile-tabs")?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }} />
+
+          <div id="profile-tabs" className="scroll-mt-28 border-t border-border pt-8">
             <Tabs tabs={tabDefs} value={activeTab} onChange={setTab} className="mb-10 overflow-x-auto" />
 
             {activeTab === "overview" && side === "seeker" && seeker && <SeekerOverview user={user} seeker={seeker} />}
