@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { BadgeCheck, CalendarDays, Mail, MapPin, Phone, X } from "@/components/icons"
+import { BadgeCheck, CalendarDays, Mail, MapPin, Phone, X } from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { SelectMenu } from "@/components/ui/select-menu"

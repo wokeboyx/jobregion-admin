@@ -15,7 +15,7 @@ import {
   Sparkles,
   Wallet,
   Wrench,
-} from "@/components/icons"
+} from "lucide-react"
 
 import { PageHeader } from "@/components/page-header"
 import { Avatar } from "@/components/ui/avatar"

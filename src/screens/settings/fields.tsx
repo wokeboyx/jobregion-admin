@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { X } from "@/components/icons"
+import { X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"

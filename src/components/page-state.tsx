@@ -1,5 +1,5 @@
 import type { ComponentType, ReactNode } from "react"
-import { AlertCircle } from "@/components/icons"
+import { AlertCircle } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 

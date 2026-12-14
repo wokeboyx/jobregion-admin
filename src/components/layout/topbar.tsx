@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useLocation } from "react-router-dom"
-import { Bell, Menu, LayoutPanelTop, LogOut, UserRound } from "@/components/icons"
+import { Bell, Menu, LayoutPanelTop, LogOut, UserRound } from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { MyProfileDialog } from "@/components/my-profile-dialog"

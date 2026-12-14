@@ -1,6 +1,6 @@
 import { useRef, useState, type ChangeEvent, type ReactNode } from "react"
 import { useParams, useNavigate } from "react-router-dom"
-import { ImagePlus } from "@/components/icons"
+import { ImagePlus } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import type { Status } from "@/components/ui/status-pill"

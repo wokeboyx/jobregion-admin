@@ -1,5 +1,5 @@
 import { useId, useState, type ReactNode } from "react"
-import { Plus, X } from "@/components/icons"
+import { Plus, X } from "lucide-react"
 
 import { Dialog, DialogTextButton } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"

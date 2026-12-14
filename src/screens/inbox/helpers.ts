@@ -1,4 +1,4 @@
-import { Globe, Mail, Smartphone } from "@/components/icons"
+import { Globe, Mail, Smartphone } from "lucide-react"
 
 import type { Status } from "@/components/ui/status-pill"
 import { admins, currentAdminId, users } from "@/lib/mock-data"

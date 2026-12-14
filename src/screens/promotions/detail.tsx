@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom"
-import { Megaphone } from "@/components/icons"
+import { Megaphone } from "lucide-react"
 
 import { PageHeader } from "@/components/page-header"
 import { Avatar } from "@/components/ui/avatar"

@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { LayoutGrid } from "@/components/icons"
+import { LayoutGrid } from "lucide-react"
 
 import { Dialog } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"

@@ -20,7 +20,7 @@ import {
   Truck,
   Wallet,
   Zap,
-} from "@/components/icons"
+} from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { cn } from "@/lib/utils"

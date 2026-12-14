@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
-import { Check, ChevronDown } from "@/components/icons"
+import { Check, ChevronDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { useMenuAlign } from "@/lib/use-menu-align"

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, MessageCircle, Plus, Send, X } from "@/components/icons"
+import { ArrowDownToLine, ArrowRight, ArrowUpFromLine, MessageCircle, Plus, Send, X } from "lucide-react"
 
 import { SelectMenu } from "@/components/ui/select-menu"
 import { cn } from "@/lib/utils"

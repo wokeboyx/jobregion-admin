@@ -1,4 +1,4 @@
-import { Star } from "@/components/icons"
+import { Star } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 

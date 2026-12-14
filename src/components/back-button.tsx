@@ -1,4 +1,4 @@
-import { ArrowLeft } from "@/components/icons"
+import { ArrowLeft } from "lucide-react"
 import { Link } from "react-router-dom"
 
 function BackButton({ to, label }: { to: string; label: string }) {

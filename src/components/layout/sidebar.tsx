@@ -21,8 +21,8 @@ import {
   SlidersHorizontal,
   ChartColumn,
   Share2,
-  type IconComponent,
-} from "@/components/icons"
+  type LucideIcon,
+} from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { users, jobs } from "@/lib/mock-data"
@@ -33,7 +33,7 @@ import { useEmployers } from "@/screens/employers/store"
 const pendingVerification = users.filter((u) => u.verification === "warning").length
 const jobsPendingReview = jobs.filter((j) => j.statusLabel === "Pending Review").length
 
-type Item = { to: string; label: string; icon: IconComponent; end?: boolean; count?: number }
+type Item = { to: string; label: string; icon: LucideIcon; end?: boolean; count?: number }
 
 /** Every admin section, grouped like the web app's Airbnb-style settings list. */
 const GROUPS: { title?: string; items: Item[] }[] = [
@@ -121,16 +121,6 @@ function Sidebar() {
           </div>
         ))}
       </nav>
-      <p className="mt-8 px-4 text-caption text-muted-foreground">
-        Icons by{" "}
-        <a href="https://www.streamlinehq.com" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
-          Streamline
-        </a>
-        ,{" "}
-        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
-          CC BY 4.0
-        </a>
-      </p>
     </aside>
   )
 }

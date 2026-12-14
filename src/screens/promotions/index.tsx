@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { ArrowDown, ArrowUp, Megaphone } from "@/components/icons"
+import { ArrowDown, ArrowUp, Megaphone } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Avatar } from "@/components/ui/avatar"

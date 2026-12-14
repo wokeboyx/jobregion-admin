@@ -1,5 +1,5 @@
 import { useRef, useState, type ChangeEvent, type ComponentType } from "react"
-import { Bold, Italic, Heading2, List, Image as ImageIcon } from "@/components/icons"
+import { Bold, Italic, Heading2, List, Image as ImageIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { renderMarkdown } from "@/lib/markdown"

@@ -15,7 +15,7 @@ import {
   Star,
   UserPlus,
   Users,
-} from "@/components/icons"
+} from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

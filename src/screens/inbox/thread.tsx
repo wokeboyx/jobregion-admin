@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
-import { Briefcase, ChevronDown, Link2, MessageSquareText, PanelRight, Search, UserRound, X } from "@/components/icons"
+import { Briefcase, ChevronDown, Link2, MessageSquareText, PanelRight, Search, UserRound, X } from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

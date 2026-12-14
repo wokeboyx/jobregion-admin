@@ -1,6 +1,6 @@
 import { Fragment, useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Mail } from "@/components/icons"
+import { Mail } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"

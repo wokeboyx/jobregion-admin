@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react"
 import { useParams, useNavigate, useSearchParams } from "react-router-dom"
-import { AlertCircle, BadgeCheck, Briefcase, CalendarDays, Check, Info, Mail, MapPin, Phone, ShieldCheck } from "@/components/icons"
+import { AlertCircle, BadgeCheck, Briefcase, CalendarDays, Check, Info, Mail, MapPin, Phone, ShieldCheck } from "lucide-react"
 
 import { PageHeader } from "@/components/page-header"
 import { PillTabs } from "@/components/pill-tabs"

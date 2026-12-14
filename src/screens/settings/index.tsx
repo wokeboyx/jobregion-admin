@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { Check } from "@/components/icons"
+import { Check } from "lucide-react"
 
 import { PageHeader } from "@/components/page-header"
 import { cn } from "@/lib/utils"

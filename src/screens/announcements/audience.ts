@@ -1,4 +1,4 @@
-import { Bell, Mail, Newspaper, PanelTop, Smartphone } from "@/components/icons"
+import { Bell, Mail, Newspaper, PanelTop, Smartphone } from "lucide-react"
 
 import { jobCategories, users } from "@/lib/mock-data"
 import {

@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react"
 import { Link, useNavigate, useParams } from "react-router-dom"
-import { Briefcase, CalendarDays, ChevronLeft, ChevronRight, Flag, MapPin, ShieldBan, Star, UserRound } from "@/components/icons"
+import { Briefcase, CalendarDays, ChevronLeft, ChevronRight, Flag, MapPin, ShieldBan, Star, UserRound } from "lucide-react"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

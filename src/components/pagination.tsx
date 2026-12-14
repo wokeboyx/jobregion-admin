@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from "@/components/icons"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { SelectMenu } from "@/components/ui/select-menu"
 import { cn } from "@/lib/utils"

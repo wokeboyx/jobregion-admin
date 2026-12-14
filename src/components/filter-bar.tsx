@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Search } from "@/components/icons"
+import { Search } from "lucide-react"
 
 import { SelectMenu } from "@/components/ui/select-menu"
 

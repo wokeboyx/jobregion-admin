@@ -25,11 +25,11 @@ import {
   UtensilsCrossed,
   Wrench,
   Zap,
-  type IconComponent,
-} from "@/components/icons"
+  type LucideIcon,
+} from "lucide-react"
 
 /** The icons admins can give a category. Keys are stored on the category (`icon`). */
-export const CATEGORY_ICONS: Record<string, { icon: IconComponent; label: string }> = {
+export const CATEGORY_ICONS: Record<string, { icon: LucideIcon; label: string }> = {
   house: { icon: House, label: "House" },
   "party-popper": { icon: PartyPopper, label: "Party" },
   truck: { icon: Truck, label: "Truck" },
@@ -58,7 +58,7 @@ export const CATEGORY_ICONS: Record<string, { icon: IconComponent; label: string
   briefcase: { icon: Briefcase, label: "Briefcase" },
 }
 
-export function categoryIcon(key?: string): IconComponent {
+export function categoryIcon(key?: string): LucideIcon {
   return (key && CATEGORY_ICONS[key]?.icon) || Briefcase
 }
 

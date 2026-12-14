@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { ArrowDownRight, ArrowUpRight, Minus } from "@/components/icons"
+import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react"
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { cn } from "@/lib/utils"

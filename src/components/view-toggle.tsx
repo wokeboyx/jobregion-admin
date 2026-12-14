@@ -1,4 +1,4 @@
-import { LayoutGrid, List } from "@/components/icons"
+import { LayoutGrid, List } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 

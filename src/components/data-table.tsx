@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { ArrowDown, ArrowUp, ChevronsUpDown, Minus, Check } from "@/components/icons"
+import { ArrowDown, ArrowUp, ChevronsUpDown, Minus, Check } from "lucide-react"
 
 import { TableHead } from "@/components/ui/table"
 import { cn } from "@/lib/utils"

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Link } from "react-router-dom"
-import { ChevronLeft } from "@/components/icons"
+import { ChevronLeft } from "lucide-react"
 
 /**
  * The top of every page, Airbnb hosting style: a big bold title (30px), an optional line under it, and the page's

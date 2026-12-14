@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react"
-import { Bell, Check, Mail, MessageSquare, Smartphone } from "@/components/icons"
+import { Bell, Check, Mail, MessageSquare, Smartphone } from "lucide-react"
 
 import { LogoMark } from "@/components/layout/logo-mark"
 import { cn } from "@/lib/utils"

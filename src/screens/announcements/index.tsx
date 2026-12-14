@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react"
-import { Download, Megaphone, Search, X } from "@/components/icons"
+import { Download, Megaphone, Search, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { SelectMenu } from "@/components/ui/select-menu"

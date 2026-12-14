@@ -1,6 +1,6 @@
 import { useId, useMemo, useState, type ReactNode } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router-dom"
-import { Check, ChevronRight, CircleAlert, CircleCheck, Download, FileSpreadsheet } from "@/components/icons"
+import { Check, ChevronRight, CircleAlert, CircleCheck, Download, FileSpreadsheet } from "lucide-react"
 
 import { PageHeader } from "@/components/page-header"
 import { PillTabs } from "@/components/pill-tabs"
