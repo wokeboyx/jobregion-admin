@@ -13,7 +13,7 @@ import {
   SlidersHorizontal,
   Star,
   UserPlus,
-} from "lucide-react"
+} from "@/components/icons"
 
 import { Avatar } from "@/components/ui/avatar"
 import { buttonVariants } from "@/components/ui/button"

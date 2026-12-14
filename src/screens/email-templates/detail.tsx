@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, useParams } from "react-router-dom"
-import { ChevronLeft, ChevronRight, Monitor, Send, Smartphone } from "lucide-react"
+import { ChevronLeft, ChevronRight, Monitor, Send, Smartphone } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

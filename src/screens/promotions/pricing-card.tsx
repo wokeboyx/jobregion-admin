@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { Check, Send } from "lucide-react"
+import { Check, Send } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { naira, type PromotionPlanConfig } from "@/lib/mock-data"

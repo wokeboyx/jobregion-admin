@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { Calendar, ChevronDown } from "lucide-react"
+import { Calendar, ChevronDown } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import { useMenuAlign } from "@/lib/use-menu-align"

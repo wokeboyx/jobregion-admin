@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Briefcase, Plus, Search, Upload } from "lucide-react"
+import { Briefcase, Plus, Search, Upload } from "@/components/icons"
 
 import { PageHeader } from "@/components/page-header"
 import { PillTabs } from "@/components/pill-tabs"

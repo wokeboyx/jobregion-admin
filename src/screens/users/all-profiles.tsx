@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Briefcase, Building2, Crown, UserRound } from "lucide-react"
+import { Briefcase, Building2, Crown, UserRound } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogTextButton } from "@/components/ui/dialog"

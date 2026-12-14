@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { Building2, ChevronRight, Hand } from "lucide-react"
+import { Building2, ChevronRight, Hand } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/page-header"

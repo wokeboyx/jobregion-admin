@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { Flag, SearchX } from "lucide-react"
+import { Flag, SearchX } from "@/components/icons"
 
 import { Avatar } from "@/components/ui/avatar"
 import { OutlineBadge } from "@/components/ui/status-pill"

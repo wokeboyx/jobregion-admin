@@ -1,4 +1,4 @@
-import { IdCard, UserRound, Building2 } from "lucide-react"
+import { IdCard, UserRound, Building2 } from "@/components/icons"
 
 import { Dialog } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"

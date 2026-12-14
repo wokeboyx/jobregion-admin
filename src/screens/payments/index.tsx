@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link } from "react-router-dom"
-import { Download, Search, Wallet } from "lucide-react"
+import { Download, Search, Wallet } from "@/components/icons"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Route, Routes, useNavigate, useParams } from "react-router-dom"
-import { Inbox as InboxIcon, MessageSquare, Search } from "lucide-react"
+import { Inbox as InboxIcon, MessageSquare, Search } from "@/components/icons"
 
 import { Avatar } from "@/components/ui/avatar"
 import { SelectMenu } from "@/components/ui/select-menu"

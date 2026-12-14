@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { BadgeCheck, Search, Users as UsersIcon } from "lucide-react"
+import { BadgeCheck, Search, Users as UsersIcon } from "@/components/icons"
 
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"
 import { Avatar } from "@/components/ui/avatar"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { FolderTree } from "lucide-react"
+import { FolderTree } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { PageHeader } from "@/components/page-header"

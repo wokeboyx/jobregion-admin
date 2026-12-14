@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { Star } from "lucide-react"
+import { Star } from "@/components/icons"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"

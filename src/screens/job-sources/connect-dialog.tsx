@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { Code2, Globe, KeyRound, Rss, Webhook } from "lucide-react"
+import { Code2, Globe, KeyRound, Rss, Webhook } from "@/components/icons"
 
 import { Dialog, DialogTextButton } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"

@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { ImagePlus, MapPin, Users } from "lucide-react"
+import { ImagePlus, MapPin, Users } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"

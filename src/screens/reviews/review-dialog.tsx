@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { Flag } from "lucide-react"
+import { Flag } from "@/components/icons"
 
 import { Avatar } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"

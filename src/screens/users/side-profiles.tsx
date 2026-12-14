@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { BellRing, Briefcase, Building2, Crown, FileText, Grid2x2, Hash, MailCheck, UserRound } from "lucide-react"
+import { BellRing, Briefcase, Building2, Crown, FileText, Grid2x2, Hash, MailCheck, UserRound } from "@/components/icons"
 
 import { Dialog } from "@/components/ui/dialog"
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"

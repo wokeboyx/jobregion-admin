@@ -186,7 +186,7 @@ export interface JobCategory {
   name: string
   /** One short line so the team knows what belongs here. */
   description: string
-  /** A lucide icon key, see `screens/categories/icons.tsx`. */
+  /** An icon key, see `screens/categories/icons.tsx`. */
   icon?: string
   /** Jobs posted in this category, all time. */
   jobCount?: number

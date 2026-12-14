@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { BadgeCheck, Building2, ShieldCheck } from "lucide-react"
+import { BadgeCheck, Building2, ShieldCheck } from "@/components/icons"
 
 import { cn } from "@/lib/utils"
 import type { EmployerPage, Management } from "@/lib/employers-data"

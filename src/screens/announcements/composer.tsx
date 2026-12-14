@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { Bell, BriefcaseBusiness, ChevronLeft, Mail, Newspaper, PanelTop, Search, Smartphone, X } from "lucide-react"
+import { Bell, BriefcaseBusiness, ChevronLeft, Mail, Newspaper, PanelTop, Search, Smartphone, X } from "@/components/icons"
 
 import { Button } from "@/components/ui/button"
 import { DialogTextButton } from "@/components/ui/dialog"

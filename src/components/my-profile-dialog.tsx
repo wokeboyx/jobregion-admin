@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { CalendarDays, Clock, Mail, ShieldCheck } from "lucide-react"
+import { CalendarDays, Clock, Mail, ShieldCheck } from "@/components/icons"
 
 import { Dialog, DialogTextButton } from "@/components/ui/dialog"
 import { Avatar } from "@/components/ui/avatar"

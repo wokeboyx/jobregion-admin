@@ -34,6 +34,11 @@
   --destructive: #b71d18;
   --info: #006c9c;
   --rating: #ffab00;
+
+  /* Streamline Core Duo icons: the soft second tone, mixed from the icon's own colour so it suits dark text, brand
+     orange and white-on-black buttons alike, and the white cut-outs some icons have. */
+  --icon-duo: color-mix(in srgb, currentColor 18%, transparent);
+  --icon-surface: var(--card);
 }
 
 @theme inline {
@@ -114,6 +119,14 @@
 
   :focus-visible {
     outline-color: var(--foreground);
+  }
+
+  /* Base layer, so fill-* utilities still fill an icon solid (verified badges, rating stars). */
+  .sl-icon {
+    fill: var(--icon-duo);
+  }
+  .sl-icon .sl-surface {
+    fill: var(--icon-surface);
   }
 }
 

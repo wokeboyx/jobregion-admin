@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { MoreHorizontal } from "lucide-react"
+import { MoreHorizontal } from "@/components/icons"
 
 import { useMenuAlign } from "@/lib/use-menu-align"
 

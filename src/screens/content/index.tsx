@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react"
-import { CalendarClock, Check, Copy, Link2, Megaphone, Pencil, Plus, Search } from "lucide-react"
+import { CalendarClock, Check, Copy, Link2, Megaphone, Pencil, Plus, Search } from "@/components/icons"
 
 import { PageHeader } from "@/components/page-header"
 import { PillTabs } from "@/components/pill-tabs"

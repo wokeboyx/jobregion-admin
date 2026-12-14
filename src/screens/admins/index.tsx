@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react"
-import { CalendarDays, Clock, Mail, ShieldCheck } from "lucide-react"
+import { CalendarDays, Clock, Mail, ShieldCheck } from "@/components/icons"
 
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from "@/components/ui/table"
 import type { Status } from "@/components/ui/status-pill"
