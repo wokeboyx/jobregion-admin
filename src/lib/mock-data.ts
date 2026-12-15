@@ -11,6 +11,24 @@ export interface UserDocument {
   cover: string
 }
 
+/** One role on a professional's career journey, as in the web app. No `to` means it's their current role. */
+export interface CareerEntry {
+  role: string
+  company: string
+  from: number
+  to?: number
+  skills: string[]
+}
+
+/** A degree or certificate on a professional work profile, as in the web app. */
+export interface Qualification {
+  kind: "academic" | "certification"
+  title: string
+  institution: string
+  year?: number
+  url?: string
+}
+
 /** Finding-work side of an account (web app: workType, workAreas, services, skills, photos, resume, pro). */
 export interface SeekerProfile {
   workType: "service" | "corporate"
@@ -20,6 +38,10 @@ export interface SeekerProfile {
   workAreas: { category: string; subSkills: string[] }[]
   yearsExperience?: string
   resumeName?: string
+  /** Professional (corporate) profiles only: newest role first, degrees and certificates, and a portfolio or website. */
+  career?: CareerEntry[]
+  qualifications?: Qualification[]
+  portfolioUrl?: string
   /** Paid Pro membership (skill-match job alerts, Pro badge). */
   pro?: { since: string; until: string }
   jobAlerts: number

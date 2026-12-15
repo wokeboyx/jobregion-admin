@@ -141,19 +141,13 @@ export function PricingTab() {
 
         <section className="border-t border-border py-10">
           <h2 className="heading-section">What Pro includes</h2>
-          <p className="mt-1 text-body1 text-muted-foreground">Shown on the Pro screen in the app. Job seekers see their list, employers see theirs.</p>
-          <div className="mt-6 grid grid-cols-1 gap-10 xl:grid-cols-2">
+          <p className="mt-1 text-body1 text-muted-foreground">Shown on the Pro screen in the app. Pro is for job seekers only; employers don’t subscribe, they promote jobs.</p>
+          <div className="mt-6">
             <FeatureList
               title="For job seekers"
               hint="People finding work."
               items={draft.seekerFeatures}
               onChange={(seekerFeatures) => patch({ seekerFeatures })}
-            />
-            <FeatureList
-              title="For employers"
-              hint="People and businesses hiring."
-              items={draft.employerFeatures}
-              onChange={(employerFeatures) => patch({ employerFeatures })}
             />
           </div>
         </section>
@@ -163,7 +157,7 @@ export function PricingTab() {
             size="lg"
             disabled={!dirty || invalid}
             onClick={() => {
-              const next = { ...draft, seekerFeatures: clean(draft.seekerFeatures), employerFeatures: clean(draft.employerFeatures) }
+              const next = { ...draft, seekerFeatures: clean(draft.seekerFeatures) }
               setPricing(next)
               setDraft(next)
               setJustSaved(true)
@@ -207,7 +201,6 @@ export function PricingTab() {
           </div>
           {[
             { title: "For job seekers", items: clean(draft.seekerFeatures) },
-            { title: "For employers", items: clean(draft.employerFeatures) },
           ].map((g) => (
             <div key={g.title} className="mt-6 border-t border-border pt-5">
               <p className="text-body2 font-semibold text-foreground">{g.title}</p>

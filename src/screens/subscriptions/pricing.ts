@@ -2,14 +2,13 @@ import { useSyncExternalStore } from "react"
 
 /**
  * Jobs Region Pro price as the app sells it: one monthly price, and a yearly plan that takes a discount off twelve
- * months. The feature lists are what the app shows on the Pro screen, one list for each side. Kept for the session so
- * the Members tab reads the same prices.
+ * months. The feature list is what the app shows on the Pro screen. Pro is for job seekers only: employers don't
+ * subscribe, they promote a job for visibility. Kept for the session so the Members tab reads the same prices.
  */
 export interface ProPricing {
   monthly: number
   yearlyDiscount: number
   seekerFeatures: string[]
-  employerFeatures: string[]
 }
 
 export const DEFAULT_PRICING: ProPricing = {
@@ -21,7 +20,6 @@ export const DEFAULT_PRICING: ProPricing = {
     "Apply for jobs that aren't open to everyone yet",
     "Personalised job alerts and deadline reminders",
   ],
-  employerFeatures: ["Unlimited recommended job seekers without posting a job", "Hide banner ads"],
 }
 
 let pricing = DEFAULT_PRICING

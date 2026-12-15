@@ -80,7 +80,7 @@ function build(count: number): UserAccount[] {
     const seekerProfile: SeekerProfile | undefined = isWorker
       ? {
           workType: trade.category === "Tech" ? "corporate" : "service",
-          headline: trade.category === "Tech" ? trade.services[0] : `${first}'s ${trade.category.toLowerCase()}`,
+          headline: trade.category === "Tech" ? "Web developer" : `${first}'s ${trade.category.toLowerCase()}`,
           workAreas: [{ category: trade.category, subSkills: trade.services }],
           yearsExperience: pick(["0–2 years", "3–5 years", "6–9 years", "10+ years"]),
           resumeName: rand() < 0.5 ? `${name} CV.pdf` : undefined,

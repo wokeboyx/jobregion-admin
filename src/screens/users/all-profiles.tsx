@@ -14,11 +14,13 @@ import {
   type HiringProfile,
   type WorkProfile,
 } from "./account-profiles"
+import { CvSubSections } from "./career-parts"
 import { InfoRow, Pills, StatusDot, SubSection } from "./detail-parts"
 
 const longDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
 
-function proLabel(p: AccountProfile) {
+/** Work profiles only: hiring profiles have no Pro. */
+function proLabel(p: WorkProfile) {
   if (!p.pro.active) return "Free"
   return `Pro · ${p.pro.interval ?? "Monthly"}`
 }
@@ -58,13 +60,13 @@ function ProfileCard({ profile, onOpen }: { profile: AccountProfile; onOpen: () 
             {line || "Nothing picked yet"}
           </p>
         </div>
-        {profile.pro.active && <Crown aria-label="Pro" className="size-4 shrink-0 text-brand" strokeWidth={2} />}
+        {profile.side === "work" && profile.pro.active && <Crown aria-label="Pro" className="size-4 shrink-0 text-brand" strokeWidth={2} />}
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-1.5">
         <TypeTag>{work ? WORK_TYPE_LABEL[profile.type] : HIRE_TYPE_LABEL[profile.type]}</TypeTag>
         {profile.main && <TypeTag>First profile</TypeTag>}
-        <TypeTag>{proLabel(profile)}</TypeTag>
+        {profile.side === "work" && <TypeTag>{proLabel(profile)}</TypeTag>}
       </div>
 
       {work && (
@@ -125,6 +127,7 @@ function WorkDetails({ p }: { p: WorkProfile }) {
         <SubSection title="Skills">
           <Pills items={p.skills} empty="No skills listed." />
         </SubSection>
+        {p.cv && <CvSubSections cv={p.cv} />}
       </div>
     </>
   )
@@ -136,7 +139,6 @@ function HiringDetails({ p }: { p: HiringProfile }) {
       <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
         <InfoRow label="Type" value={HIRE_TYPE_LABEL[p.type]} />
         {p.company && <InfoRow label="Company" value={p.company} />}
-        <InfoRow label="Pro" value={p.pro.active ? `${p.pro.interval} · renews ${longDate(p.pro.until!)}` : "Free"} />
         <InfoRow label="Jobs posted" value={p.posts} />
         <InfoRow label="Open now" value={p.openPosts} />
         <InfoRow label="Open to everyone" value={`${p.openToEveryone} of ${p.posts}`} />

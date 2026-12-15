@@ -38,7 +38,6 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
   )
 }
 
-const ROLE_OPTIONS = ["Worker", "Employer"]
 const BILLING_FILTER = ["Monthly", "Yearly"]
 
 type MemberStatus = "all" | "active" | "cancelled"
@@ -52,7 +51,6 @@ function SubscribersTab() {
   const navigate = useNavigate()
   const [list, setList] = useState<Member[]>(members)
   const [search, setSearch] = useState("")
-  const [roleFilter, setRoleFilter] = useState("All roles")
   const [planFilter, setPlanFilter] = useState("All plans")
   const [billingFilter, setBillingFilter] = useState("All billing")
   const pricing = usePricing()
@@ -79,8 +77,7 @@ function SubscribersTab() {
       active: active.length,
       monthly: Math.round(monthly),
       yearly: active.filter((m) => m.interval === "Yearly").length,
-      workers: active.filter((m) => m.roles.includes("Worker")).length,
-      employers: active.filter((m) => m.roles.includes("Employer")).length,
+      cancelled: list.length - active.length,
     }
   })()
 
@@ -88,13 +85,12 @@ function SubscribersTab() {
     const query = search.trim().toLowerCase()
     return list.filter((m) => {
       const plan = initialPlans.find((p) => p.id === m.planId)
-      if (roleFilter !== "All roles" && !m.roles.includes(roleFilter as "Worker" | "Employer")) return false
       if (planFilter !== "All plans" && plan?.name !== planFilter) return false
       if (billingFilter !== "All billing" && m.interval !== billingFilter) return false
       if (query && !`${m.name} ${m.email}`.toLowerCase().includes(query)) return false
       return true
     })
-  }, [list, search, roleFilter, planFilter, billingFilter])
+  }, [list, search, planFilter, billingFilter])
 
   const { state: previewState, setState: setPreviewState } = usePreviewState()
   const rows = useMemo(() => {
@@ -131,7 +127,7 @@ function SubscribersTab() {
     { key: "cancelled" as const, label: "Cancelled", count: scoped.length - activeCount },
   ]
   const filtered =
-    search.trim() !== "" || roleFilter !== "All roles" || planFilter !== "All plans" || billingFilter !== "All billing" || status !== "all"
+    search.trim() !== "" || planFilter !== "All plans" || billingFilter !== "All billing" || status !== "all"
   const cancel = (ids: string[]) => {
     setList((ms) => ms.map((m) => (ids.includes(m.id) ? { ...m, active: false, nextBillingDate: "" } : m)))
     t.selection.clear()
@@ -148,7 +144,7 @@ function SubscribersTab() {
             value={metrics.yearly.toLocaleString()}
             note={`${metrics.active ? Math.round((metrics.yearly / metrics.active) * 100) : 0}% of active members`}
           />
-          <Stat label="Job seekers · employers" value={`${metrics.workers.toLocaleString()} · ${metrics.employers.toLocaleString()}`} note="Active" />
+          <Stat label="Cancelled" value={metrics.cancelled.toLocaleString()} note="Pro is for job seekers only" />
         </div>
       </div>
 
@@ -159,7 +155,6 @@ function SubscribersTab() {
           searchValue={search}
           onSearchChange={setSearch}
           filters={[
-            { label: "All roles", options: ROLE_OPTIONS, value: roleFilter, onChange: setRoleFilter },
             { label: "All plans", options: planOptions, value: planFilter, onChange: setPlanFilter },
             { label: "All billing", options: BILLING_FILTER, value: billingFilter, onChange: setBillingFilter },
           ]}
@@ -175,7 +170,6 @@ function SubscribersTab() {
             type="button"
             onClick={() => {
               setSearch("")
-              setRoleFilter("All roles")
               setPlanFilter("All plans")
               setBillingFilter("All billing")
               setStatus("all")
@@ -198,7 +192,6 @@ function SubscribersTab() {
             <TableRow className="hover:bg-transparent">
               <SelectHead all={t.selection.allOnPage} some={t.selection.someOnPage} onToggle={t.selection.togglePage} />
               <SortHead label="Member" sortKey="name" sort={t.sort} onSort={t.toggleSort} />
-              <TableHead>Role</TableHead>
               <TableHead>Plan</TableHead>
               <TableHead>Status</TableHead>
               <SortHead label="Started" sortKey="start" sort={t.sort} onSort={t.toggleSort} />
@@ -239,7 +232,6 @@ function SubscribersTab() {
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="whitespace-nowrap">{m.roles.join(" · ")}</TableCell>
                   <TableCell className="whitespace-nowrap">
                     <span className="text-foreground">{plan?.name ?? "Removed plan"}</span>
                     <span className="block text-caption">
@@ -324,7 +316,7 @@ function SubscriptionsPage() {
     <div>
       <PageHeader
         title="Pro membership"
-        description="Jobs Region Pro for job seekers and employers. Set the monthly price, the yearly discount and what Pro includes on each side."
+        description="Jobs Region Pro, for job seekers only (employers promote jobs instead). Set the monthly price, the yearly discount and what Pro includes."
       />
       <PillTabs options={TABS} value={tab} onChange={setTab} className="mb-10" />
 

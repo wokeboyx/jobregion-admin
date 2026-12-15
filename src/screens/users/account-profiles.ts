@@ -1,7 +1,8 @@
 /*
  * Every profile on one account, as in the web app: one login can hold several work profiles (a tailor on weekends and
  * a frontend developer on weekdays) and several hiring profiles (hiring for home and hiring for a company). Each profile
- * has its own Pro, saved jobs or posts, chats, reviews and availability.
+ * has its own saved jobs or posts, chats, reviews and availability. Work profiles also have their own Pro; hiring
+ * profiles never do (employers don't subscribe, they promote jobs).
  *
  * The first profile on each side comes from `seekerOf` / `employerOf` (what the rest of the user page shows). Extra
  * profiles for a few demo accounts are listed in EXTRA below; generated users get an extra one now and then so the
@@ -9,6 +10,7 @@
  */
 import { ANCHOR_DATE, type UserAccount } from "@/lib/mock-data"
 import { employerOf, hashOf, hiresAs, postedJobsOf, reviewsAbout, seekerOf } from "./profiles"
+import { cvOf, type ProfessionalCv } from "./career"
 
 export type ProInterval = "Monthly" | "Yearly"
 
@@ -25,7 +27,6 @@ interface ProfileBase {
   /** The first profile made on this side. The user page's tabs show this one. */
   main: boolean
   createdAt: string
-  pro: ProState
   reviews: number
   rating: number | null
   hires: number
@@ -35,6 +36,8 @@ interface ProfileBase {
 
 export interface WorkProfile extends ProfileBase {
   side: "work"
+  /** Pro is for job seekers only, so only work profiles have it. */
+  pro: ProState
   type: "service" | "professional"
   categories: string[]
   skills: string[]
@@ -43,6 +46,8 @@ export interface WorkProfile extends ProfileBase {
   saved: number
   alerts: number
   yearsExperience?: string
+  /** Professional profiles only: career journey, qualifications and portfolio link, as on the web app profile. */
+  cv?: ProfessionalCv
 }
 
 export interface HiringProfile extends ProfileBase {
@@ -58,7 +63,7 @@ export interface HiringProfile extends ProfileBase {
 
 export type AccountProfile = WorkProfile | HiringProfile
 
-type ExtraWork = Omit<WorkProfile, "side" | "main">
+type ExtraWork = Omit<WorkProfile, "side" | "main" | "cv">
 type ExtraHire = Omit<HiringProfile, "side" | "main">
 
 /** Extra profiles on the demo accounts, beyond the first one on each side. */
@@ -158,7 +163,6 @@ const EXTRA: Record<string, { work?: ExtraWork[]; hire?: ExtraHire[] }> = {
         posts: 3,
         openPosts: 1,
         openToEveryone: 2,
-        pro: { active: false },
         reviews: 2,
         rating: 4.5,
         hires: 2,
@@ -179,7 +183,6 @@ const EXTRA: Record<string, { work?: ExtraWork[]; hire?: ExtraHire[] }> = {
         posts: 8,
         openPosts: 3,
         openToEveryone: 5,
-        pro: { active: true, interval: "Yearly", until: "2027-06-11" },
         reviews: 4,
         rating: 4.6,
         hires: 9,
@@ -194,7 +197,6 @@ const EXTRA: Record<string, { work?: ExtraWork[]; hire?: ExtraHire[] }> = {
         posts: 1,
         openPosts: 0,
         openToEveryone: 1,
-        pro: { active: false },
         reviews: 1,
         rating: 5,
         hires: 1,
@@ -215,7 +217,6 @@ const EXTRA: Record<string, { work?: ExtraWork[]; hire?: ExtraHire[] }> = {
         posts: 4,
         openPosts: 2,
         openToEveryone: 1,
-        pro: { active: true, interval: "Monthly", until: "2026-12-28" },
         reviews: 1,
         rating: 4,
         hires: 3,
@@ -260,6 +261,7 @@ export function workProfilesOf(user: UserAccount): WorkProfile[] {
       categories: seeker.workAreas.map((a) => a.category),
       skills: [...new Set([...seeker.workAreas.flatMap((a) => a.subSkills), ...(user.skills ?? [])])].slice(0, 6),
       yearsExperience: seeker.yearsExperience,
+      cv: seeker.workType === "corporate" ? cvOf(`${user.id}-work-main`, seeker.headline, user.name, seeker) : undefined,
       availableForHire: h % 5 !== 0,
       applied: 2 + (h % 14),
       saved: 3 + (h % 21),
@@ -273,7 +275,10 @@ export function workProfilesOf(user: UserAccount): WorkProfile[] {
     })
   }
   const extra = EXTRA[user.id]?.work
-  if (extra) list.push(...extra.map((p) => ({ ...p, side: "work" as const, main: false })))
+  if (extra)
+    list.push(
+      ...extra.map((p) => ({ ...p, side: "work" as const, main: false, cv: p.type === "professional" ? cvOf(p.id, p.name, user.name) : undefined })),
+    )
   else if (seeker && user.id.startsWith("U-G") && hashOf(`${user.id}-extra`) % 6 === 0) {
     const h = hashOf(`${user.id}-extra`)
     const t = GEN_TRADES[h % GEN_TRADES.length]
@@ -282,6 +287,7 @@ export function workProfilesOf(user: UserAccount): WorkProfile[] {
       side: "work",
       main: false,
       ...t,
+      cv: t.type === "professional" ? cvOf(`${user.id}-work-2`, t.name, user.name) : undefined,
       availableForHire: h % 2 === 0,
       applied: h % 6,
       saved: 1 + (h % 9),
@@ -318,7 +324,6 @@ export function hiringProfilesOf(user: UserAccount): HiringProfile[] {
       posts,
       openPosts: posted.filter((j) => j.statusLabel === "Open").length,
       openToEveryone: Math.round(posts * (0.4 + (h % 5) / 10)),
-      pro: h % 4 === 0 ? { active: true, interval: h % 8 === 0 ? "Yearly" : "Monthly", until: addDays(ANCHOR_DATE, 10 + (h % 200)) } : { active: false },
       reviews: rs.length,
       rating: ratingOf(rs),
       hires: hiresAs(user.id, "employer").length,

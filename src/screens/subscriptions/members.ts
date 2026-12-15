@@ -54,7 +54,7 @@ function generateMembers(count: number): Member[] {
       id: `MEM-${String(i + 1).padStart(3, "0")}`,
       name: person.name,
       email: person.email,
-      roles: r < 0.8 ? ["Worker"] : r < 0.93 ? ["Employer"] : ["Worker", "Employer"],
+      roles: r < 0.85 ? ["Worker"] : ["Worker", "Employer"],
       planId: legacy ? "PLAN-02" : "PLAN-01",
       interval,
       active,
@@ -67,7 +67,8 @@ function generateMembers(count: number): Member[] {
 export const members: Member[] = [
   ...subscribers.flatMap((s): Member[] => {
     const user = users.find((u) => u.id === s.userId)
-    if (!user) return []
+    // Pro is for job seekers only, so an employer-only account can't be a member.
+    if (!user || !user.roles.includes("Worker")) return []
     const active = s.statusLabel === "Active"
     return [
       {

@@ -12,6 +12,8 @@ import { cn } from "@/lib/utils"
 import { jobCover } from "@/lib/photos"
 import { useTable } from "@/lib/use-table"
 import { ANCHOR_DATE, type EmployerProfile, type JobListing, type SeekerProfile, type UserAccount } from "@/lib/mock-data"
+import { cvOf } from "./career"
+import { CareerJourney, PortfolioLink, Qualifications } from "./career-parts"
 import { Empty, Fact, InfoRow, Pills, Section, StatusDot, SubSection } from "./detail-parts"
 import { responsesFor, workPhotosFor } from "./profiles"
 import { getEmployers } from "@/screens/employers/store"
@@ -57,6 +59,8 @@ function WorkPhotos({ photos, name }: { photos: string[]; name: string }) {
 export function SeekerOverview({ user, seeker }: { user: UserAccount; seeker: SeekerProfile }) {
   const firstName = user.name.split(" ")[0]
   const proActive = seeker.pro && seeker.pro.until >= ANCHOR_DATE
+  // Same id as the main work profile in account-profiles, so the dialog and this tab show the same CV.
+  const cv = seeker.workType === "corporate" ? cvOf(`${user.id}-work-main`, seeker.headline, user.name, seeker) : null
   return (
     <>
       <Section
@@ -104,6 +108,26 @@ export function SeekerOverview({ user, seeker }: { user: UserAccount; seeker: Se
           </SubSection>
         </div>
       </Section>
+
+      {cv && (
+        <Section title="Career journey" description="Roles, degrees and certificates on their professional profile, newest first.">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-2">
+            <SubSection title="Roles">
+              <CareerJourney items={cv.career} />
+            </SubSection>
+            <div>
+              <SubSection title="Qualifications">
+                <Qualifications items={cv.qualifications} />
+              </SubSection>
+              <SubSection title="Portfolio">
+                <p className="text-body1 text-foreground">
+                  <PortfolioLink url={cv.portfolioUrl} />
+                </p>
+              </SubSection>
+            </div>
+          </div>
+        </Section>
+      )}
 
       <Section title="Work photos" description="Shown on their profile and their card in Find people.">
         <WorkPhotos photos={workPhotosFor(seeker)} name={firstName} />
